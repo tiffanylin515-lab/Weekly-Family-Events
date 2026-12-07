@@ -403,12 +403,32 @@ html.js .area-block.is-empty { display: none; }
 
 .book-line { margin: 2px 0 10px; padding: 8px 12px; background: var(--orange-bg); border: 2px solid var(--orange); border-radius: 12px; color: #B04A00; font-weight: 800; font-size: 15px; line-height: 1.4; }
 .ba-card .meta .k { width: 56px; }
-html.js .ba-card.is-hidden { display: none; }
-html.js #bookahead.is-hidden { display: none; }
+.tabs-wrap {
+  position: sticky; top: 0; z-index: 40;
+  margin: 0 -16px 12px; padding: 8px 16px 10px;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  background-color: var(--bg);
+  background-image: radial-gradient(#F5C400 1.15px, transparent 1.15px);
+  background-size: 18px 18px;
+  box-shadow: 0 6px 12px rgba(90,60,20,.08);
+}
+.tabs { display: flex; gap: 8px; }
+.tabbtn {
+  appearance: none; flex: 1; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 16px; padding: 10px 8px; line-height: 1.3; text-align: center;
+}
+.tabbtn.on {
+  background: var(--orange); border-color: var(--orange); color: #fff;
+  box-shadow: 0 3px 0 rgba(90,60,20,.12);
+}
+html.js body.tab-events #bookahead { display: none; }
+html.js body.tab-book #events-pane { display: none; }
 
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');document.body.classList.add(/[?&]tab=book(?:&|$)/.test(location.search)?'tab-book':'tab-events');</script>
 <div class="wrap">
   <header class="hero">
     <div class="acct">@tiffany_travel_ ・ 親子旅遊</div>
@@ -424,99 +444,9 @@ html.js #bookahead.is-hidden { display: none; }
     </div>
   </header>
 
-  
+  <div class="tabs-wrap" id="tabs"><div class="tabs" role="tablist" aria-label="內容分頁"><button type="button" class="tabbtn on" data-tab="events" role="tab" aria-selected="true" aria-controls="events-pane" id="tab-events">🔍 找活動</button><button type="button" class="tabbtn" data-tab="book" role="tab" aria-selected="false" aria-controls="bookahead" id="tab-book">⏰ 本期要搶先預約（10）</button></div></div>
+<section id="bookahead" role="tabpanel" aria-labelledby="tab-book"><h2 class="sec">⏰ 本期要搶先預約</h2><p class="intro">活動在後面，但報名就在這兩週，要去的記得先搶位！</p>
 
-  <section id="events">
-    <div class="filters" aria-label="活動篩選">
-      <h2>🔍 找活動</h2>
-      <p class="intro" style="margin-bottom:8px">先選日期，再點下面的圖示篩選地區、縣市、費用和年齡，選中後會亮起來。</p>
-      <div class="row-label">選日期</div>
-      <div class="mode" role="group" aria-label="日期選法">
-        <button type="button" class="mbtn on" data-mode="single">單日</button>
-        <button type="button" class="mbtn" data-mode="range">一段日期</button>
-        <button type="button" class="reset" id="reset">全部重設</button>
-      </div>
-      <div class="dates-wrap"><div class="date-row" role="group" aria-label="日期"><button type="button" class="dbtn all on" aria-pressed="true"><span class="dw">📅</span><span class="dd">全部日期</span></button><button type="button" class="dbtn" data-date="2026-12-07" aria-pressed="false" aria-label="12月7日 星期一，23 項活動"><span class="dw">一</span><span class="dd">7</span><span class="dm">12月</span><span class="dn">23項</span></button><button type="button" class="dbtn" data-date="2026-12-08" aria-pressed="false" aria-label="12月8日 星期二，29 項活動"><span class="dw">二</span><span class="dd">8</span><span class="dm">&nbsp;</span><span class="dn">29項</span></button><button type="button" class="dbtn" data-date="2026-12-09" aria-pressed="false" aria-label="12月9日 星期三，29 項活動"><span class="dw">三</span><span class="dd">9</span><span class="dm">&nbsp;</span><span class="dn">29項</span></button><button type="button" class="dbtn" data-date="2026-12-10" aria-pressed="false" aria-label="12月10日 星期四，30 項活動"><span class="dw">四</span><span class="dd">10</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-11" aria-pressed="false" aria-label="12月11日 星期五，34 項活動"><span class="dw">五</span><span class="dd">11</span><span class="dm">&nbsp;</span><span class="dn">34項</span></button><button type="button" class="dbtn we" data-date="2026-12-12" aria-pressed="false" aria-label="12月12日 星期六，63 項活動"><span class="dw">六</span><span class="dd">12</span><span class="dm">&nbsp;</span><span class="dn">63項</span></button><button type="button" class="dbtn we" data-date="2026-12-13" aria-pressed="false" aria-label="12月13日 星期日，58 項活動"><span class="dw">日</span><span class="dd">13</span><span class="dm">&nbsp;</span><span class="dn">58項</span></button><button type="button" class="dbtn" data-date="2026-12-14" aria-pressed="false" aria-label="12月14日 星期一，24 項活動"><span class="dw">一</span><span class="dd">14</span><span class="dm">&nbsp;</span><span class="dn">24項</span></button><button type="button" class="dbtn" data-date="2026-12-15" aria-pressed="false" aria-label="12月15日 星期二，30 項活動"><span class="dw">二</span><span class="dd">15</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-16" aria-pressed="false" aria-label="12月16日 星期三，30 項活動"><span class="dw">三</span><span class="dd">16</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-17" aria-pressed="false" aria-label="12月17日 星期四，31 項活動"><span class="dw">四</span><span class="dd">17</span><span class="dm">&nbsp;</span><span class="dn">31項</span></button><button type="button" class="dbtn" data-date="2026-12-18" aria-pressed="false" aria-label="12月18日 星期五，35 項活動"><span class="dw">五</span><span class="dd">18</span><span class="dm">&nbsp;</span><span class="dn">35項</span></button><button type="button" class="dbtn we" data-date="2026-12-19" aria-pressed="false" aria-label="12月19日 星期六，63 項活動"><span class="dw">六</span><span class="dd">19</span><span class="dm">&nbsp;</span><span class="dn">63項</span></button><button type="button" class="dbtn we" data-date="2026-12-20" aria-pressed="false" aria-label="12月20日 星期日，58 項活動"><span class="dw">日</span><span class="dd">20</span><span class="dm">&nbsp;</span><span class="dn">58項</span></button></div></div>
-      <p class="date-hint" id="date-hint">點一天看當天有哪些活動</p>
-      <div class="row-label">地區</div>
-      <div class="chips" role="group" aria-label="地區"><a class="chip yellow on" data-filter="area" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🗺️</span>全部地區</a><a class="chip blue" data-filter="area" data-value="北部" href="#area-0" aria-pressed="false"><span class="ico" aria-hidden="true">🏙️</span>北部</a><a class="chip green" data-filter="area" data-value="中部" href="#area-1" aria-pressed="false"><span class="ico" aria-hidden="true">⛰️</span>中部</a><a class="chip orange" data-filter="area" data-value="南部" href="#area-2" aria-pressed="false"><span class="ico" aria-hidden="true">🌴</span>南部</a></div>
-      <div class="row-label">縣市</div>
-      <div class="chips" role="group" aria-label="縣市"><a class="chip yellow on" data-filter="region" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🌈</span>全部</a><a class="chip blue" data-filter="region" data-value="台北" data-area="北部" href="#sec-taipei" aria-pressed="false"><span class="ico" aria-hidden="true">🏙️</span>台北</a><a class="chip green" data-filter="region" data-value="新北" data-area="北部" href="#sec-newtaipei" aria-pressed="false"><span class="ico" aria-hidden="true">🌉</span>新北</a><a class="chip yellow" data-filter="region" data-value="基隆" data-area="北部" href="#sec-keelung" aria-pressed="false"><span class="ico" aria-hidden="true">⚓</span>基隆</a><a class="chip orange" data-filter="region" data-value="桃園" data-area="北部" href="#sec-taoyuan" aria-pressed="false"><span class="ico" aria-hidden="true">✈️</span>桃園</a><a class="chip yellow" data-filter="region" data-value="新竹" data-area="北部" href="#sec-hsinchu" aria-pressed="false"><span class="ico" aria-hidden="true">🌤️</span>新竹</a><a class="chip green" data-filter="region" data-value="宜蘭" data-area="北部" href="#sec-yilan" aria-pressed="false"><span class="ico" aria-hidden="true">♨️</span>宜蘭</a><a class="chip orange" data-filter="region" data-value="苗栗" data-area="中部" href="#sec-miaoli" aria-pressed="false"><span class="ico" aria-hidden="true">🍓</span>苗栗</a><a class="chip blue" data-filter="region" data-value="台中" data-area="中部" href="#sec-taichung" aria-pressed="false"><span class="ico" aria-hidden="true">🌸</span>台中</a><a class="chip yellow" data-filter="region" data-value="彰化" data-area="中部" href="#sec-changhua" aria-pressed="false"><span class="ico" aria-hidden="true">🏮</span>彰化</a><a class="chip green" data-filter="region" data-value="南投" data-area="中部" href="#sec-nantou" aria-pressed="false"><span class="ico" aria-hidden="true">🍵</span>南投</a><a class="chip orange" data-filter="region" data-value="雲林" data-area="中部" href="#sec-yunlin" aria-pressed="false"><span class="ico" aria-hidden="true">🎭</span>雲林</a><a class="chip green" data-filter="region" data-value="嘉義" data-area="南部" href="#sec-chiayi" aria-pressed="false"><span class="ico" aria-hidden="true">🌲</span>嘉義</a><a class="chip yellow" data-filter="region" data-value="台南" data-area="南部" href="#sec-tainan" aria-pressed="false"><span class="ico" aria-hidden="true">🏯</span>台南</a><a class="chip blue" data-filter="region" data-value="高雄" data-area="南部" href="#sec-kaohsiung" aria-pressed="false"><span class="ico" aria-hidden="true">🚢</span>高雄</a><a class="chip orange" data-filter="region" data-value="屏東" data-area="南部" href="#sec-pingtung" aria-pressed="false"><span class="ico" aria-hidden="true">🏖️</span>屏東</a></div>
-      <div class="row-label">費用</div>
-      <div class="chips" role="group" aria-label="費用"><a class="chip yellow on" data-filter="cost" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🗂️</span>全部</a><a class="chip green" data-filter="cost" data-value="free" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎁</span>免費</a><a class="chip orange" data-filter="cost" data-value="paid" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎫</span>付費</a><a class="chip yellow" data-filter="cost" data-value="partial" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🟨</span>部分免費</a><a class="chip blue" data-filter="cost" data-value="unknown" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">❔</span>費用待確認</a></div>
-      <div class="row-label">適合年齡</div>
-      <div class="chips" role="group" aria-label="適合年齡"><a class="chip yellow on" data-filter="age" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">👨‍👩‍👧‍👦</span>不限</a><a class="chip yellow" data-filter="age" data-value="0-2" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🍼</span>0–2 歲</a><a class="chip orange" data-filter="age" data-value="3-5" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🧸</span>3–5 歲</a><a class="chip blue" data-filter="age" data-value="6-8" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎒</span>6–8 歲</a><a class="chip green" data-filter="age" data-value="9-12" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">📖</span>9–12 歲</a></div>
-      <p class="filter-count" id="filter-count">符合條件：<em>105</em> 項</p>
-      <noscript><p class="filter-count">沒有開啟 JavaScript 時，點縣市圖示會跳到該區完整名單。</p></noscript>
-    </div>
-  </section>
-
-  <section id="picks">
-    <h2 class="sec">✨ 本期精選：北部＋中部＋南部</h2>
-    <p class="intro">先看好這幾場，再往下看各縣市的完整名單。</p>
-    
-<article class="pick yellow">
-  <div class="pick-num">1</div>
-  <div class="pick-body">
-    <div class="pick-kicker">中部・台中 ・ <span class="badge free">免費</span></div>
-    <h3>2026台中耶誕嘉年華「夢幻童話」</h3>
-    <p>12/14 才剛點燈！17 公尺童話主燈加柳川水舞秀，每天 17:30–22:00 免費，週末還有現場表演。</p>
-    <a class="more" href="#tc08">看詳細資訊 ↓</a>
-  </div>
-</article>
-
-<article class="pick orange">
-  <div class="pick-num">2</div>
-  <div class="pick-body">
-    <div class="pick-kicker">北部・台北 ・ <span class="badge free">免費</span></div>
-    <h3>2026 北流耶誕小鎮「耶誕老公公不在家 2」</h3>
-    <p>12/19–20 北流全場域免費，有親子特別舞台和北流三娃闖關，邊聽音樂邊玩任務。</p>
-    <a class="more" href="#tp17">看詳細資訊 ↓</a>
-  </div>
-</article>
-
-<article class="pick blue">
-  <div class="pick-num">3</div>
-  <div class="pick-body">
-    <div class="pick-kicker">南部・台南 ・ <span class="badge partial">部分免費</span></div>
-    <h3>奇美博物館【2026 聖誕週末 世紀大派對】</h3>
-    <p>12 歲以下憑證件免費入場，百攤異國聖誕市集＋星光電影，12/19–20 是今年最後兩天。</p>
-    <a class="more" href="#tn03">看詳細資訊 ↓</a>
-  </div>
-</article>
-
-<article class="pick green">
-  <div class="pick-num">4</div>
-  <div class="pick-body">
-    <div class="pick-kicker">南部・嘉義 ・ <span class="badge free">免費</span></div>
-    <h3>2026嘉義市國際管樂節：管樂踩街嘉年華＋大型晚會</h3>
-    <p>12/19 下午管樂團從噴水池一路踩街到體育場，免費又熱鬧，晚上還有大型晚會。</p>
-    <a class="more" href="#cy01">看詳細資訊 ↓</a>
-  </div>
-</article>
-
-<article class="pick yellow">
-  <div class="pick-num">5</div>
-  <div class="pick-body">
-    <div class="pick-kicker">南部・屏東 ・ <span class="badge free">免費</span></div>
-    <h3>2026屏東聖誕節「樂園聖誕派對」</h3>
-    <p>全台最南的聖誕城，週末 18:00 起有泡泡飄雪和聖誕老人遊行，免費入園。</p>
-    <a class="more" href="#pt01">看詳細資訊 ↓</a>
-  </div>
-</article>
-
-<article class="pick orange">
-  <div class="pick-num">6</div>
-  <div class="pick-body">
-    <div class="pick-kicker">南部・高雄 ・ <span class="badge free">免費</span></div>
-    <h3>2026 高流聖誕趴：17米粉勾TREE＋港灣金光糖果市</h3>
-    <p>海港邊 17 米粉紅聖誕樹，每 30 分鐘一場燈光秀，週末糖果市集免費逛。</p>
-    <a class="more" href="#ks02">看詳細資訊 ↓</a>
-  </div>
-</article>
-  </section>
-
-  <section id="bookahead"><h2 class="sec">⏰ 本期要搶先預約</h2><p class="intro">活動在後面，但報名就在這兩週，要去的記得先搶位！</p>
 <article class="card ba-card" id="ba-ba10"
   data-region="台北"
   data-area="北部"
@@ -806,6 +736,98 @@ html.js #bookahead.is-hidden { display: none; }
     <a class="more" href="https://www.opentix.life/event/2109942929061113857" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section>
+  <div id="events-pane" role="tabpanel" aria-labelledby="tab-events">
+
+
+  <section id="events">
+    <div class="filters" aria-label="活動篩選">
+      <h2>🔍 找活動</h2>
+      <p class="intro" style="margin-bottom:8px">先選日期，再點下面的圖示篩選地區、縣市、費用和年齡，選中後會亮起來。</p>
+      <div class="row-label">選日期</div>
+      <div class="mode" role="group" aria-label="日期選法">
+        <button type="button" class="mbtn on" data-mode="single">單日</button>
+        <button type="button" class="mbtn" data-mode="range">一段日期</button>
+        <button type="button" class="reset" id="reset">全部重設</button>
+      </div>
+      <div class="dates-wrap"><div class="date-row" role="group" aria-label="日期"><button type="button" class="dbtn all on" aria-pressed="true"><span class="dw">📅</span><span class="dd">全部日期</span></button><button type="button" class="dbtn" data-date="2026-12-07" aria-pressed="false" aria-label="12月7日 星期一，23 項活動"><span class="dw">一</span><span class="dd">7</span><span class="dm">12月</span><span class="dn">23項</span></button><button type="button" class="dbtn" data-date="2026-12-08" aria-pressed="false" aria-label="12月8日 星期二，29 項活動"><span class="dw">二</span><span class="dd">8</span><span class="dm">&nbsp;</span><span class="dn">29項</span></button><button type="button" class="dbtn" data-date="2026-12-09" aria-pressed="false" aria-label="12月9日 星期三，29 項活動"><span class="dw">三</span><span class="dd">9</span><span class="dm">&nbsp;</span><span class="dn">29項</span></button><button type="button" class="dbtn" data-date="2026-12-10" aria-pressed="false" aria-label="12月10日 星期四，30 項活動"><span class="dw">四</span><span class="dd">10</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-11" aria-pressed="false" aria-label="12月11日 星期五，34 項活動"><span class="dw">五</span><span class="dd">11</span><span class="dm">&nbsp;</span><span class="dn">34項</span></button><button type="button" class="dbtn we" data-date="2026-12-12" aria-pressed="false" aria-label="12月12日 星期六，63 項活動"><span class="dw">六</span><span class="dd">12</span><span class="dm">&nbsp;</span><span class="dn">63項</span></button><button type="button" class="dbtn we" data-date="2026-12-13" aria-pressed="false" aria-label="12月13日 星期日，58 項活動"><span class="dw">日</span><span class="dd">13</span><span class="dm">&nbsp;</span><span class="dn">58項</span></button><button type="button" class="dbtn" data-date="2026-12-14" aria-pressed="false" aria-label="12月14日 星期一，24 項活動"><span class="dw">一</span><span class="dd">14</span><span class="dm">&nbsp;</span><span class="dn">24項</span></button><button type="button" class="dbtn" data-date="2026-12-15" aria-pressed="false" aria-label="12月15日 星期二，30 項活動"><span class="dw">二</span><span class="dd">15</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-16" aria-pressed="false" aria-label="12月16日 星期三，30 項活動"><span class="dw">三</span><span class="dd">16</span><span class="dm">&nbsp;</span><span class="dn">30項</span></button><button type="button" class="dbtn" data-date="2026-12-17" aria-pressed="false" aria-label="12月17日 星期四，31 項活動"><span class="dw">四</span><span class="dd">17</span><span class="dm">&nbsp;</span><span class="dn">31項</span></button><button type="button" class="dbtn" data-date="2026-12-18" aria-pressed="false" aria-label="12月18日 星期五，35 項活動"><span class="dw">五</span><span class="dd">18</span><span class="dm">&nbsp;</span><span class="dn">35項</span></button><button type="button" class="dbtn we" data-date="2026-12-19" aria-pressed="false" aria-label="12月19日 星期六，63 項活動"><span class="dw">六</span><span class="dd">19</span><span class="dm">&nbsp;</span><span class="dn">63項</span></button><button type="button" class="dbtn we" data-date="2026-12-20" aria-pressed="false" aria-label="12月20日 星期日，58 項活動"><span class="dw">日</span><span class="dd">20</span><span class="dm">&nbsp;</span><span class="dn">58項</span></button></div></div>
+      <p class="date-hint" id="date-hint">點一天看當天有哪些活動</p>
+      <div class="row-label">地區</div>
+      <div class="chips" role="group" aria-label="地區"><a class="chip yellow on" data-filter="area" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🗺️</span>全部地區</a><a class="chip blue" data-filter="area" data-value="北部" href="#area-0" aria-pressed="false"><span class="ico" aria-hidden="true">🏙️</span>北部</a><a class="chip green" data-filter="area" data-value="中部" href="#area-1" aria-pressed="false"><span class="ico" aria-hidden="true">⛰️</span>中部</a><a class="chip orange" data-filter="area" data-value="南部" href="#area-2" aria-pressed="false"><span class="ico" aria-hidden="true">🌴</span>南部</a></div>
+      <div class="row-label">縣市</div>
+      <div class="chips" role="group" aria-label="縣市"><a class="chip yellow on" data-filter="region" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🌈</span>全部</a><a class="chip blue" data-filter="region" data-value="台北" data-area="北部" href="#sec-taipei" aria-pressed="false"><span class="ico" aria-hidden="true">🏙️</span>台北</a><a class="chip green" data-filter="region" data-value="新北" data-area="北部" href="#sec-newtaipei" aria-pressed="false"><span class="ico" aria-hidden="true">🌉</span>新北</a><a class="chip yellow" data-filter="region" data-value="基隆" data-area="北部" href="#sec-keelung" aria-pressed="false"><span class="ico" aria-hidden="true">⚓</span>基隆</a><a class="chip orange" data-filter="region" data-value="桃園" data-area="北部" href="#sec-taoyuan" aria-pressed="false"><span class="ico" aria-hidden="true">✈️</span>桃園</a><a class="chip yellow" data-filter="region" data-value="新竹" data-area="北部" href="#sec-hsinchu" aria-pressed="false"><span class="ico" aria-hidden="true">🌤️</span>新竹</a><a class="chip green" data-filter="region" data-value="宜蘭" data-area="北部" href="#sec-yilan" aria-pressed="false"><span class="ico" aria-hidden="true">♨️</span>宜蘭</a><a class="chip orange" data-filter="region" data-value="苗栗" data-area="中部" href="#sec-miaoli" aria-pressed="false"><span class="ico" aria-hidden="true">🍓</span>苗栗</a><a class="chip blue" data-filter="region" data-value="台中" data-area="中部" href="#sec-taichung" aria-pressed="false"><span class="ico" aria-hidden="true">🌸</span>台中</a><a class="chip yellow" data-filter="region" data-value="彰化" data-area="中部" href="#sec-changhua" aria-pressed="false"><span class="ico" aria-hidden="true">🏮</span>彰化</a><a class="chip green" data-filter="region" data-value="南投" data-area="中部" href="#sec-nantou" aria-pressed="false"><span class="ico" aria-hidden="true">🍵</span>南投</a><a class="chip orange" data-filter="region" data-value="雲林" data-area="中部" href="#sec-yunlin" aria-pressed="false"><span class="ico" aria-hidden="true">🎭</span>雲林</a><a class="chip green" data-filter="region" data-value="嘉義" data-area="南部" href="#sec-chiayi" aria-pressed="false"><span class="ico" aria-hidden="true">🌲</span>嘉義</a><a class="chip yellow" data-filter="region" data-value="台南" data-area="南部" href="#sec-tainan" aria-pressed="false"><span class="ico" aria-hidden="true">🏯</span>台南</a><a class="chip blue" data-filter="region" data-value="高雄" data-area="南部" href="#sec-kaohsiung" aria-pressed="false"><span class="ico" aria-hidden="true">🚢</span>高雄</a><a class="chip orange" data-filter="region" data-value="屏東" data-area="南部" href="#sec-pingtung" aria-pressed="false"><span class="ico" aria-hidden="true">🏖️</span>屏東</a></div>
+      <div class="row-label">費用</div>
+      <div class="chips" role="group" aria-label="費用"><a class="chip yellow on" data-filter="cost" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">🗂️</span>全部</a><a class="chip green" data-filter="cost" data-value="free" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎁</span>免費</a><a class="chip orange" data-filter="cost" data-value="paid" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎫</span>付費</a><a class="chip yellow" data-filter="cost" data-value="partial" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🟨</span>部分免費</a><a class="chip blue" data-filter="cost" data-value="unknown" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">❔</span>費用待確認</a></div>
+      <div class="row-label">適合年齡</div>
+      <div class="chips" role="group" aria-label="適合年齡"><a class="chip yellow on" data-filter="age" data-value="all" href="#events" aria-pressed="true"><span class="ico" aria-hidden="true">👨‍👩‍👧‍👦</span>不限</a><a class="chip yellow" data-filter="age" data-value="0-2" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🍼</span>0–2 歲</a><a class="chip orange" data-filter="age" data-value="3-5" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🧸</span>3–5 歲</a><a class="chip blue" data-filter="age" data-value="6-8" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">🎒</span>6–8 歲</a><a class="chip green" data-filter="age" data-value="9-12" href="#events" aria-pressed="false"><span class="ico" aria-hidden="true">📖</span>9–12 歲</a></div>
+      <p class="filter-count" id="filter-count">符合條件：<em>105</em> 項</p>
+      <noscript><p class="filter-count">沒有開啟 JavaScript 時，點縣市圖示會跳到該區完整名單。</p></noscript>
+    </div>
+  </section>
+
+  <section id="picks">
+    <h2 class="sec">✨ 本期精選：北部＋中部＋南部</h2>
+    <p class="intro">先看好這幾場，再往下看各縣市的完整名單。</p>
+    
+<article class="pick yellow">
+  <div class="pick-num">1</div>
+  <div class="pick-body">
+    <div class="pick-kicker">中部・台中 ・ <span class="badge free">免費</span></div>
+    <h3>2026台中耶誕嘉年華「夢幻童話」</h3>
+    <p>12/14 才剛點燈！17 公尺童話主燈加柳川水舞秀，每天 17:30–22:00 免費，週末還有現場表演。</p>
+    <a class="more" href="#tc08">看詳細資訊 ↓</a>
+  </div>
+</article>
+
+<article class="pick orange">
+  <div class="pick-num">2</div>
+  <div class="pick-body">
+    <div class="pick-kicker">北部・台北 ・ <span class="badge free">免費</span></div>
+    <h3>2026 北流耶誕小鎮「耶誕老公公不在家 2」</h3>
+    <p>12/19–20 北流全場域免費，有親子特別舞台和北流三娃闖關，邊聽音樂邊玩任務。</p>
+    <a class="more" href="#tp17">看詳細資訊 ↓</a>
+  </div>
+</article>
+
+<article class="pick blue">
+  <div class="pick-num">3</div>
+  <div class="pick-body">
+    <div class="pick-kicker">南部・台南 ・ <span class="badge partial">部分免費</span></div>
+    <h3>奇美博物館【2026 聖誕週末 世紀大派對】</h3>
+    <p>12 歲以下憑證件免費入場，百攤異國聖誕市集＋星光電影，12/19–20 是今年最後兩天。</p>
+    <a class="more" href="#tn03">看詳細資訊 ↓</a>
+  </div>
+</article>
+
+<article class="pick green">
+  <div class="pick-num">4</div>
+  <div class="pick-body">
+    <div class="pick-kicker">南部・嘉義 ・ <span class="badge free">免費</span></div>
+    <h3>2026嘉義市國際管樂節：管樂踩街嘉年華＋大型晚會</h3>
+    <p>12/19 下午管樂團從噴水池一路踩街到體育場，免費又熱鬧，晚上還有大型晚會。</p>
+    <a class="more" href="#cy01">看詳細資訊 ↓</a>
+  </div>
+</article>
+
+<article class="pick yellow">
+  <div class="pick-num">5</div>
+  <div class="pick-body">
+    <div class="pick-kicker">南部・屏東 ・ <span class="badge free">免費</span></div>
+    <h3>2026屏東聖誕節「樂園聖誕派對」</h3>
+    <p>全台最南的聖誕城，週末 18:00 起有泡泡飄雪和聖誕老人遊行，免費入園。</p>
+    <a class="more" href="#pt01">看詳細資訊 ↓</a>
+  </div>
+</article>
+
+<article class="pick orange">
+  <div class="pick-num">6</div>
+  <div class="pick-body">
+    <div class="pick-kicker">南部・高雄 ・ <span class="badge free">免費</span></div>
+    <h3>2026 高流聖誕趴：17米粉勾TREE＋港灣金光糖果市</h3>
+    <p>海港邊 17 米粉紅聖誕樹，每 30 分鐘一場燈光秀，週末糖果市集免費逛。</p>
+    <a class="more" href="#ks02">看詳細資訊 ↓</a>
+  </div>
+</article>
+  </section>
 
   <div class="empty" id="empty">這個條件目前沒有符合的活動，換一天或換一個圖示再看看吧。</div>
   <div class="area-block" id="area-0" data-area="北部"><h2 class="area-title blue">🏙️ 北部活動 <span class="n">45 項</span></h2><section class="county-block" id="sec-taipei"><h2>🏙️ 台北市 <span class="n">17 項</span></h2>
@@ -3853,6 +3875,7 @@ html.js #bookahead.is-hidden { display: none; }
       <li>名額有限的活動，剩餘名額會隨時變動，請以報名頁為準。</li>
     </ul>
   </section>
+  </div>
 
   <div class="cta">
     <a class="cbtn ig" href="https://www.instagram.com/tiffany_travel_/" target="_blank" rel="noopener">📸 追蹤 @tiffany_travel_</a>
@@ -3981,23 +4004,6 @@ html.js #bookahead.is-hidden { display: none; }
       var badge = qs(".area-title .n", block);
       if (badge) badge.textContent = n + " 項";
     });
-    // 搶先預約：套用地區／縣市／費用／年齡，不受日期影響，也不算進符合數量
-    var baShown = 0;
-    qsa(".ba-card").forEach(function (card) {
-      var ok = true;
-      if (area !== "all" && card.getAttribute("data-area") !== area) ok = false;
-      if (region !== "all" && card.getAttribute("data-region") !== region) ok = false;
-      if (cost !== "all" && card.getAttribute("data-cost") !== cost) ok = false;
-      if (range) {
-        var bmin = Number(card.getAttribute("data-amin"));
-        var bmax = Number(card.getAttribute("data-amax"));
-        if (bmax < range[0] || bmin > range[1]) ok = false;
-      }
-      card.classList.toggle("is-hidden", !ok);
-      if (ok) baShown += 1;
-    });
-    var baSec = qs("#bookahead");
-    if (baSec) baSec.classList.toggle("is-hidden", baShown === 0);
     var count = qs("#filter-count");
     if (count) count.innerHTML = "符合條件：<em>" + shown + "</em> 項";
     var empty = qs("#empty");
@@ -4018,6 +4024,8 @@ html.js #bookahead.is-hidden { display: none; }
     });
     if (dSel) u.searchParams.set("d", dSel[0] === dSel[1] ? dSel[0] : dSel[0] + "~" + dSel[1]);
     else u.searchParams.delete("d");
+    if (document.body.classList.contains("tab-book")) u.searchParams.set("tab", "book");
+    else u.searchParams.delete("tab");
     history.replaceState(null, "", u.pathname + u.search + u.hash);
   }
 
@@ -4095,6 +4103,32 @@ html.js #bookahead.is-hidden { display: none; }
       if (dSel[0] !== dSel[1]) dateMode = "range";
     }
   }
+
+  function setTab(name, scroll) {
+    var book = name === "book";
+    document.body.classList.toggle("tab-book", book);
+    document.body.classList.toggle("tab-events", !book);
+    qsa(".tabbtn").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === (book ? "book" : "events");
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (scroll) {
+      var bar = qs("#tabs");
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
+    }
+  }
+
+  qsa(".tabbtn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setTab(b.getAttribute("data-tab"), true);
+      saveUrl();
+    });
+  });
+
+  setTab(params.get("tab") === "book" ? "book" : "events", false);
+
   apply();
   // 讓已選日期捲到看得見的位置
   var firstOn = qs(".dbtn.on");
