@@ -402,7 +402,7 @@ html.js .area-block.is-empty { display: none; }
 .countdown { text-align: center; font-size: 13px; color: var(--sub); margin-top: 10px; }
 
 .book-line { margin: 2px 0 10px; padding: 8px 12px; background: var(--orange-bg); border: 2px solid var(--orange); border-radius: 12px; color: #B04A00; font-weight: 800; font-size: 15px; line-height: 1.4; }
-.ba-card .meta .k { width: 56px; }
+.ba-card .meta .k, .fav-ba .meta .k { width: 56px; }
 .tabs-wrap {
   position: sticky; top: 0; z-index: 40;
   margin: 0 -16px 12px; padding: 8px 16px 10px;
@@ -425,10 +425,33 @@ html.js .area-block.is-empty { display: none; }
 html.js body.tab-events #bookahead { display: none; }
 html.js body.tab-book #events-pane { display: none; }
 
+.tabbtn { padding: 10px 4px; font-size: 13.5px; }
+html:not(.js) .tabs-wrap, html:not(.js) .fav-btn, html:not(.js) #favpane { display: none; }
+html.js body.tab-events #favpane, html.js body.tab-book #favpane { display: none; }
+html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: none; }
+.card { position: relative; }
+.card-top { padding-right: 42px; }
+.fav-btn {
+  appearance: none; -webkit-appearance: none; position: absolute; top: 4px; right: 4px; z-index: 2;
+  width: 42px; height: 42px; min-width: 40px; min-height: 40px; padding: 0; margin: 0;
+  border: none; background: transparent; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 26px; line-height: 1; color: #8A7A66;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.fav-btn:active { background: var(--orange-bg); }
+.fav-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; }
+.fav-btn[aria-pressed="true"] { color: #E53935; }
+.fav-btn[aria-pressed="true"] .fav-ico { animation: favpop .25s ease-out; }
+@keyframes favpop { 0% { transform: scale(.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fav-btn[aria-pressed="true"] .fav-ico { animation: none; } }
+.fav-note { font-size: 12.5px; color: var(--sub); margin: 0 2px 12px; }
+.fav-empty { background: #fff; border: 2px dashed var(--line); border-radius: 20px; padding: 22px 16px; text-align: center; font-weight: 800; color: var(--ink); line-height: 1.6; margin-bottom: 12px; }
+
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js');document.body.classList.add(/[?&]tab=book(?:&|$)/.test(location.search)?'tab-book':'tab-events');</script>
+<script>document.documentElement.classList.add('js');document.body.classList.add(/[?&]tab=(?:book|fav)(?:&|$)/.exec(location.search)?'tab-'+/[?&]tab=(book|fav)(?:&|$)/.exec(location.search)[1]:'tab-events');</script>
 <div class="wrap">
   <header class="hero">
     <div class="acct">@tiffany_travel_ ・ 親子旅遊</div>
@@ -444,15 +467,16 @@ html.js body.tab-book #events-pane { display: none; }
     </div>
   </header>
 
-  <div class="tabs-wrap" id="tabs"><div class="tabs" role="tablist" aria-label="內容分頁"><button type="button" class="tabbtn on" data-tab="events" role="tab" aria-selected="true" aria-controls="events-pane" id="tab-events">🔍 找活動</button><button type="button" class="tabbtn" data-tab="book" role="tab" aria-selected="false" aria-controls="bookahead" id="tab-book">⏰ 本期要搶先預約（8）</button></div></div>
+  <div class="tabs-wrap" id="tabs"><div class="tabs" role="tablist" aria-label="內容分頁"><button type="button" class="tabbtn on" data-tab="events" role="tab" aria-selected="true" aria-controls="events-pane" id="tab-events">🔍 找活動</button><button type="button" class="tabbtn" data-tab="book" role="tab" aria-selected="false" aria-controls="bookahead" id="tab-book">⏰ 本期要搶先預約（8）</button><button type="button" class="tabbtn" data-tab="fav" role="tab" aria-selected="false" aria-controls="favpane" id="tab-fav">❤️ 我的最愛（<span id="fav-n">0</span>）</button></div></div>
 <section id="bookahead" role="tabpanel" aria-labelledby="tab-book"><h2 class="sec">⏰ 本期要搶先預約</h2><p class="intro">活動在後面，但報名就在這兩週，要去的記得先搶位！</p>
 
-<article class="card ba-card" id="ba-ba02"
+<article class="card ba-card" id="ba-ba02" data-fk="941fbf31c64d"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="3"
   data-amax="12">
+  <button type="button" class="fav-btn" data-fk="941fbf31c64d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -476,12 +500,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba01"
+<article class="card ba-card" id="ba-ba01" data-fk="93b4cdcdaac1"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="6"
   data-amax="12">
+  <button type="button" class="fav-btn" data-fk="93b4cdcdaac1" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -505,12 +530,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba03"
+<article class="card ba-card" id="ba-ba03" data-fk="23ee08f56365"
   data-region="台中"
   data-area="中部"
   data-cost="paid"
   data-amin="10"
   data-amax="13">
+  <button type="button" class="fav-btn" data-fk="23ee08f56365" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge paid">付費</span>
@@ -534,12 +560,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba04"
+<article class="card ba-card" id="ba-ba04" data-fk="3760b728530a"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="8"
   data-amax="12">
+  <button type="button" class="fav-btn" data-fk="3760b728530a" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -563,12 +590,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba05"
+<article class="card ba-card" id="ba-ba05" data-fk="5fa75d48ad6b"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="3"
   data-amax="10">
+  <button type="button" class="fav-btn" data-fk="5fa75d48ad6b" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -592,12 +620,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba06"
+<article class="card ba-card" id="ba-ba06" data-fk="1f48903fee6c"
   data-region="高雄"
   data-area="南部"
   data-cost="paid"
   data-amin="5"
   data-amax="15">
+  <button type="button" class="fav-btn" data-fk="1f48903fee6c" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge paid">付費</span>
@@ -621,12 +650,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba07"
+<article class="card ba-card" id="ba-ba07" data-fk="414f3676b6ac"
   data-region="高雄"
   data-area="南部"
   data-cost="paid"
   data-amin="4"
   data-amax="12">
+  <button type="button" class="fav-btn" data-fk="414f3676b6ac" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge paid">付費</span>
@@ -650,12 +680,13 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card ba-card" id="ba-ba08"
+<article class="card ba-card" id="ba-ba08" data-fk="8d05feeb132f"
   data-region="屏東"
   data-area="南部"
   data-cost="paid"
   data-amin="3"
   data-amax="10">
+  <button type="button" class="fav-btn" data-fk="8d05feeb132f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge paid">付費</span>
@@ -678,6 +709,7 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.aquarium.com.tw/experience.asp?ID=348" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section>
+<section id="favpane" role="tabpanel" aria-labelledby="tab-fav"><h2 class="sec">❤️ 我的最愛</h2><p class="fav-note">收藏只存在這支手機的瀏覽器裡，換手機或清除瀏覽紀錄會消失。</p><div class="fav-empty" id="fav-empty">還沒有收藏的活動，點卡片右上角的 ♡ 就能加入我的最愛喔！</div><div id="fav-list"></div></section>
   <div id="events-pane" role="tabpanel" aria-labelledby="tab-events">
 
 
@@ -773,13 +805,14 @@ html.js body.tab-book #events-pane { display: none; }
 
   <div class="empty" id="empty">這個條件目前沒有符合的活動，換一天或換一個圖示再看看吧。</div>
   <div class="area-block" id="area-0" data-area="北部"><h2 class="area-title blue">🏙️ 北部活動 <span class="n">47 項</span></h2><section class="county-block" id="sec-taipei"><h2>🏙️ 台北市 <span class="n">17 項</span></h2>
-<article class="card event-card" id="tp01"
+<article class="card event-card" id="tp01" data-fk="0c09521d9f08"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="0c09521d9f08" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -802,13 +835,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp03"
+<article class="card event-card" id="tp03" data-fk="79d36f2f1fa4"
   data-region="台北"
   data-area="北部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="79d36f2f1fa4" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge unknown">費用待確認</span>
@@ -831,13 +865,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp07"
+<article class="card event-card" id="tp07" data-fk="e6f4fb6580fe"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="e6f4fb6580fe" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -860,13 +895,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp14"
+<article class="card event-card" id="tp14" data-fk="6657ef9483f5"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="6657ef9483f5" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -889,13 +925,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp16"
+<article class="card event-card" id="tp16" data-fk="8d660f648b8e"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21">
+  <button type="button" class="fav-btn" data-fk="8d660f648b8e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -918,13 +955,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp17"
+<article class="card event-card" id="tp17" data-fk="7d414f07b57f"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="7d414f07b57f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -947,13 +985,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp18"
+<article class="card event-card" id="tp18" data-fk="a1bebc2487be"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="a1bebc2487be" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -976,13 +1015,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp19"
+<article class="card event-card" id="tp19" data-fk="4cc87f043ce7"
   data-region="台北"
   data-area="北部"
   data-cost="unknown"
   data-amin="5"
   data-amax="12"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="4cc87f043ce7" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge unknown">費用待確認</span>
@@ -1005,13 +1045,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp20"
+<article class="card event-card" id="tp20" data-fk="52d3b027eab0"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="52d3b027eab0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -1034,13 +1075,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp21"
+<article class="card event-card" id="tp21" data-fk="6f0a196bcc17"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="6"
   data-amax="12"
   data-dates="2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="6f0a196bcc17" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -1063,13 +1105,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp22"
+<article class="card event-card" id="tp22" data-fk="1a051d947dd2"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="2"
   data-amax="10"
   data-dates="2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="1a051d947dd2" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -1092,13 +1135,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp23"
+<article class="card event-card" id="tp23" data-fk="8ae9edcd8500"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="8ae9edcd8500" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -1121,13 +1165,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp24"
+<article class="card event-card" id="tp24" data-fk="aee542d75fb1"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="aee542d75fb1" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -1150,13 +1195,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp25"
+<article class="card event-card" id="tp25" data-fk="b8e78ea76156"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="2"
   data-amax="8"
   data-dates="2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="b8e78ea76156" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -1179,13 +1225,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp26"
+<article class="card event-card" id="tp26" data-fk="c575875c07b4"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="c575875c07b4" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -1208,13 +1255,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp27"
+<article class="card event-card" id="tp27" data-fk="f2ce0a7b099e"
   data-region="台北"
   data-area="北部"
   data-cost="paid"
   data-amin="4"
   data-amax="8"
   data-dates="2026-12-25,2026-12-26">
+  <button type="button" class="fav-btn" data-fk="f2ce0a7b099e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge paid">付費</span>
@@ -1237,13 +1285,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tp28"
+<article class="card event-card" id="tp28" data-fk="c9248124940f"
   data-region="台北"
   data-area="北部"
   data-cost="free"
   data-amin="6"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="c9248124940f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🏙️ 台北市</span>
     <span class="badge free">免費</span>
@@ -1265,13 +1314,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.tso.gov.taipei/News_Content.aspx?n=BC7BED8580080804&amp;s=610184BE61A69E90&amp;sms=8BB1830722073F63" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-newtaipei"><h2>🌉 新北市 <span class="n">7 項</span></h2>
-<article class="card event-card" id="nt01"
+<article class="card event-card" id="nt01" data-fk="1053b25a3b4f"
   data-region="新北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="1053b25a3b4f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge free">免費</span>
@@ -1294,13 +1344,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt05"
+<article class="card event-card" id="nt05" data-fk="76cdd218dea8"
   data-region="新北"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="76cdd218dea8" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge free">免費</span>
@@ -1323,13 +1374,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt06"
+<article class="card event-card" id="nt06" data-fk="58af003136c3"
   data-region="新北"
   data-area="北部"
   data-cost="free"
   data-amin="2"
   data-amax="8"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="58af003136c3" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge free">免費</span>
@@ -1352,13 +1404,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt09"
+<article class="card event-card" id="nt09" data-fk="caabd75b4829"
   data-region="新北"
   data-area="北部"
   data-cost="free"
   data-amin="3"
   data-amax="8"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="caabd75b4829" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge free">免費</span>
@@ -1381,13 +1434,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt10"
+<article class="card event-card" id="nt10" data-fk="33ecd360099e"
   data-region="新北"
   data-area="北部"
   data-cost="paid"
   data-amin="4"
   data-amax="12"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="33ecd360099e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge paid">付費</span>
@@ -1410,13 +1464,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt11"
+<article class="card event-card" id="nt11" data-fk="9eb6cbedb335"
   data-region="新北"
   data-area="北部"
   data-cost="paid"
   data-amin="3"
   data-amax="99"
   data-dates="2026-12-25">
+  <button type="button" class="fav-btn" data-fk="9eb6cbedb335" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge paid">付費</span>
@@ -1439,13 +1494,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="nt12"
+<article class="card event-card" id="nt12" data-fk="0e0b3ca43e28"
   data-region="新北"
   data-area="北部"
   data-cost="unknown"
   data-amin="0"
   data-amax="8"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="0e0b3ca43e28" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌉 新北市</span>
     <span class="badge unknown">費用待確認</span>
@@ -1467,13 +1523,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.library.ntpc.gov.tw/singlehtml/ActvInfo?cntId=14d896926cf34aee992bd83343a4024d" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-keelung"><h2>⚓ 基隆市 <span class="n">6 項</span></h2>
-<article class="card event-card" id="kl01"
+<article class="card event-card" id="kl01" data-fk="51e1c4240e02"
   data-region="基隆"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="51e1c4240e02" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge free">免費</span>
@@ -1496,13 +1553,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="kl02"
+<article class="card event-card" id="kl02" data-fk="4c785268294e"
   data-region="基隆"
   data-area="北部"
   data-cost="paid"
   data-amin="4"
   data-amax="12"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="4c785268294e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge paid">付費</span>
@@ -1525,13 +1583,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="kl03"
+<article class="card event-card" id="kl03" data-fk="9493fc825a16"
   data-region="基隆"
   data-area="北部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="9493fc825a16" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge unknown">費用待確認</span>
@@ -1554,13 +1613,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="kl04"
+<article class="card event-card" id="kl04" data-fk="14fb38ce393f"
   data-region="基隆"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="14fb38ce393f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge free">免費</span>
@@ -1583,13 +1643,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="kl05"
+<article class="card event-card" id="kl05" data-fk="12c556e610dc"
   data-region="基隆"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="12c556e610dc" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge free">免費</span>
@@ -1612,13 +1673,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="kl06"
+<article class="card event-card" id="kl06" data-fk="640d45ad5bcd"
   data-region="基隆"
   data-area="北部"
   data-cost="unknown"
   data-amin="1"
   data-amax="6"
   data-dates="2026-12-23">
+  <button type="button" class="fav-btn" data-fk="640d45ad5bcd" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">⚓ 基隆市</span>
     <span class="badge unknown">費用待確認</span>
@@ -1640,13 +1702,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.beclass.com/rid=31528fe6afd06eb55c5a" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-taoyuan"><h2>✈️ 桃園市 <span class="n">7 項</span></h2>
-<article class="card event-card" id="ty01"
+<article class="card event-card" id="ty01" data-fk="7a0714a57ce0"
   data-region="桃園"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="7a0714a57ce0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge free">免費</span>
@@ -1669,13 +1732,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty02"
+<article class="card event-card" id="ty02" data-fk="261b0d68b415"
   data-region="桃園"
   data-area="北部"
   data-cost="paid"
   data-amin="6"
   data-amax="12"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="261b0d68b415" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge paid">付費</span>
@@ -1698,13 +1762,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty03"
+<article class="card event-card" id="ty03" data-fk="ae9335b476f3"
   data-region="桃園"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="ae9335b476f3" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge free">免費</span>
@@ -1727,13 +1792,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty04"
+<article class="card event-card" id="ty04" data-fk="1d39df785a13"
   data-region="桃園"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-18,2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="1d39df785a13" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge free">免費</span>
@@ -1756,13 +1822,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty05"
+<article class="card event-card" id="ty05" data-fk="cc1f8df8e6f8"
   data-region="桃園"
   data-area="北部"
   data-cost="free"
   data-amin="7"
   data-amax="12"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="cc1f8df8e6f8" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge free">免費</span>
@@ -1785,13 +1852,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty07"
+<article class="card event-card" id="ty07" data-fk="e1ea122cb6f4"
   data-region="桃園"
   data-area="北部"
   data-cost="free"
   data-amin="3"
   data-amax="10"
   data-dates="2026-12-19,2026-12-20,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="e1ea122cb6f4" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge free">免費</span>
@@ -1814,13 +1882,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ty08"
+<article class="card event-card" id="ty08" data-fk="8ebd3906308f"
   data-region="桃園"
   data-area="北部"
   data-cost="unknown"
   data-amin="3"
   data-amax="8"
   data-dates="2026-12-25">
+  <button type="button" class="fav-btn" data-fk="8ebd3906308f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">✈️ 桃園市</span>
     <span class="badge unknown">費用待確認</span>
@@ -1842,13 +1911,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://xiaokuaixi.landmarkplaza.com.tw/news/29__18" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-hsinchu"><h2>🌤️ 新竹市／新竹縣 <span class="n">4 項</span></h2>
-<article class="card event-card" id="hc01"
+<article class="card event-card" id="hc01" data-fk="ef743dfbc29c"
   data-region="新竹"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="ef743dfbc29c" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🌤️ 新竹市</span>
     <span class="badge free">免費</span>
@@ -1871,13 +1941,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="hc02"
+<article class="card event-card" id="hc02" data-fk="d935bff507f3"
   data-region="新竹"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="d935bff507f3" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🌤️ 新竹市</span>
     <span class="badge free">免費</span>
@@ -1900,13 +1971,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="hc05"
+<article class="card event-card" id="hc05" data-fk="83f61de9e629"
   data-region="新竹"
   data-area="北部"
   data-cost="paid"
   data-amin="5"
   data-amax="12"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="83f61de9e629" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🌤️ 新竹縣</span>
     <span class="badge paid">付費</span>
@@ -1929,13 +2001,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="hc06"
+<article class="card event-card" id="hc06" data-fk="9eb71fd87a7f"
   data-region="新竹"
   data-area="北部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="9eb71fd87a7f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🌤️ 新竹縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -1957,13 +2030,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://dongxinglight.hchcc.gov.tw/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-yilan"><h2>♨️ 宜蘭縣 <span class="n">6 項</span></h2>
-<article class="card event-card" id="yl01"
+<article class="card event-card" id="yl01" data-fk="3cb15e12b917"
   data-region="宜蘭"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="3cb15e12b917" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge free">免費</span>
@@ -1986,13 +2060,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yl06"
+<article class="card event-card" id="yl06" data-fk="64d18d356b80"
   data-region="宜蘭"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="64d18d356b80" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge free">免費</span>
@@ -2015,13 +2090,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yl07"
+<article class="card event-card" id="yl07" data-fk="b93c043ea60f"
   data-region="宜蘭"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="b93c043ea60f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge free">免費</span>
@@ -2044,13 +2120,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yl08"
+<article class="card event-card" id="yl08" data-fk="741b10c1d165"
   data-region="宜蘭"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="6"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="741b10c1d165" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge free">免費</span>
@@ -2073,13 +2150,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yl09"
+<article class="card event-card" id="yl09" data-fk="205f7baffc66"
   data-region="宜蘭"
   data-area="北部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="205f7baffc66" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge free">免費</span>
@@ -2102,13 +2180,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yl10"
+<article class="card event-card" id="yl10" data-fk="8b65a3e7a501"
   data-region="宜蘭"
   data-area="北部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-25,2026-12-26">
+  <button type="button" class="fav-btn" data-fk="8b65a3e7a501" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">♨️ 宜蘭縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2130,13 +2209,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://jstmarket.tw/markets/%E6%96%B0%E5%8B%95%E8%80%B6%E8%AA%95%E5%B8%82%E9%9B%86-%E5%AE%9C%E8%98%AD%E7%AB%99%E5%89%8D%E5%A0%B4-2026-12-25" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section></div><div class="area-block" id="area-1" data-area="中部"><h2 class="area-title green">⛰️ 中部活動 <span class="n">30 項</span></h2><section class="county-block" id="sec-miaoli"><h2>🍓 苗栗縣 <span class="n">4 項</span></h2>
-<article class="card event-card" id="ml01"
+<article class="card event-card" id="ml01" data-fk="be40d1e20718"
   data-region="苗栗"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="be40d1e20718" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🍓 苗栗縣</span>
     <span class="badge free">免費</span>
@@ -2159,13 +2239,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ml02"
+<article class="card event-card" id="ml02" data-fk="dac5d9d51dad"
   data-region="苗栗"
   data-area="中部"
   data-cost="paid"
   data-amin="6"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="dac5d9d51dad" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🍓 苗栗縣</span>
     <span class="badge paid">付費</span>
@@ -2188,13 +2269,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ml05"
+<article class="card event-card" id="ml05" data-fk="36917db85469"
   data-region="苗栗"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="36917db85469" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🍓 苗栗縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2217,13 +2299,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ml06"
+<article class="card event-card" id="ml06" data-fk="4161e03cea16"
   data-region="苗栗"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="4161e03cea16" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🍓 苗栗縣</span>
     <span class="badge free">免費</span>
@@ -2245,13 +2328,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.miaolitravel.net/Article.aspx?sNo=04008575" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-taichung"><h2>🌸 台中市 <span class="n">12 項</span></h2>
-<article class="card event-card" id="tc01"
+<article class="card event-card" id="tc01" data-fk="d6041ccd931f"
   data-region="台中"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="d6041ccd931f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge unknown">費用待確認</span>
@@ -2274,13 +2358,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc02"
+<article class="card event-card" id="tc02" data-fk="4f0d7be310a0"
   data-region="台中"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="4f0d7be310a0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge unknown">費用待確認</span>
@@ -2303,13 +2388,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc03"
+<article class="card event-card" id="tc03" data-fk="134ab11e90a0"
   data-region="台中"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="134ab11e90a0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge unknown">費用待確認</span>
@@ -2332,13 +2418,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc04"
+<article class="card event-card" id="tc04" data-fk="e55782412511"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="e55782412511" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2361,13 +2448,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc05"
+<article class="card event-card" id="tc05" data-fk="950462b38196"
   data-region="台中"
   data-area="中部"
   data-cost="partial"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="950462b38196" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge partial">部分免費</span>
@@ -2390,13 +2478,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc08"
+<article class="card event-card" id="tc08" data-fk="819bbb4a4d24"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="819bbb4a4d24" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2419,13 +2508,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc09"
+<article class="card event-card" id="tc09" data-fk="55fd5256b537"
   data-region="台中"
   data-area="中部"
   data-cost="partial"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-18,2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="55fd5256b537" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge partial">部分免費</span>
@@ -2448,13 +2538,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc10"
+<article class="card event-card" id="tc10" data-fk="2eac59a960cf"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="2eac59a960cf" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2477,13 +2568,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc11"
+<article class="card event-card" id="tc11" data-fk="9af5a9185e08"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="4"
   data-amax="10"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="9af5a9185e08" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2506,13 +2598,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc12"
+<article class="card event-card" id="tc12" data-fk="8c35cabee875"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="8c35cabee875" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2535,13 +2628,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc13"
+<article class="card event-card" id="tc13" data-fk="9ad64e25db06"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="5"
   data-amax="10"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="9ad64e25db06" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2564,13 +2658,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tc14"
+<article class="card event-card" id="tc14" data-fk="dc62041a93b4"
   data-region="台中"
   data-area="中部"
   data-cost="free"
   data-amin="3"
   data-amax="8"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="dc62041a93b4" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🌸 台中市</span>
     <span class="badge free">免費</span>
@@ -2592,13 +2687,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://activity.culture.taichung.gov.tw/activites/index-1.asp?id=160652" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-changhua"><h2>🏮 彰化縣 <span class="n">5 項</span></h2>
-<article class="card event-card" id="ch01"
+<article class="card event-card" id="ch01" data-fk="12926dd6b11b"
   data-region="彰化"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="12926dd6b11b" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏮 彰化縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2621,13 +2717,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ch06"
+<article class="card event-card" id="ch06" data-fk="808044c856e1"
   data-region="彰化"
   data-area="中部"
   data-cost="free"
   data-amin="4"
   data-amax="6"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="808044c856e1" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏮 彰化縣</span>
     <span class="badge free">免費</span>
@@ -2650,13 +2747,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ch07"
+<article class="card event-card" id="ch07" data-fk="bdab5aba6d96"
   data-region="彰化"
   data-area="中部"
   data-cost="free"
   data-amin="3"
   data-amax="8"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="bdab5aba6d96" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏮 彰化縣</span>
     <span class="badge free">免費</span>
@@ -2679,13 +2777,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ch08"
+<article class="card event-card" id="ch08" data-fk="7b5c5a10a94d"
   data-region="彰化"
   data-area="中部"
   data-cost="paid"
   data-amin="5"
   data-amax="12"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="7b5c5a10a94d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏮 彰化縣</span>
     <span class="badge paid">付費</span>
@@ -2708,13 +2807,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ch09"
+<article class="card event-card" id="ch09" data-fk="c1fe363cff12"
   data-region="彰化"
   data-area="中部"
   data-cost="unknown"
   data-amin="3"
   data-amax="10"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="c1fe363cff12" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏮 彰化縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2736,13 +2836,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.chcg.gov.tw/TSO/xianxi/04bulletin/bulletin02_con.aspx?bull_id=442340" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-nantou"><h2>🍵 南投縣 <span class="n">3 項</span></h2>
-<article class="card event-card" id="no01"
+<article class="card event-card" id="no01" data-fk="cd0d9670f4b2"
   data-region="南投"
   data-area="中部"
   data-cost="unknown"
   data-amin="3"
   data-amax="8"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="cd0d9670f4b2" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🍵 南投縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2765,13 +2866,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="no03"
+<article class="card event-card" id="no03" data-fk="f6a0e00277f8"
   data-region="南投"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="f6a0e00277f8" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🍵 南投縣</span>
     <span class="badge free">免費</span>
@@ -2794,13 +2896,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="no04"
+<article class="card event-card" id="no04" data-fk="a560e82f755c"
   data-region="南投"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-24,2026-12-25,2026-12-26">
+  <button type="button" class="fav-btn" data-fk="a560e82f755c" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🍵 南投縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2822,13 +2925,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://www.suao.gov.tw/News_Content.aspx?n=9043&amp;s=414356&amp;sms=13359" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-yunlin"><h2>🎭 雲林縣 <span class="n">6 項</span></h2>
-<article class="card event-card" id="yu01"
+<article class="card event-card" id="yu01" data-fk="6f7c140ac7e9"
   data-region="雲林"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="6f7c140ac7e9" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2851,13 +2955,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yu03"
+<article class="card event-card" id="yu03" data-fk="bf6cbe914fa3"
   data-region="雲林"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="bf6cbe914fa3" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge free">免費</span>
@@ -2880,13 +2985,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yu07"
+<article class="card event-card" id="yu07" data-fk="911f555b4f35"
   data-region="雲林"
   data-area="中部"
   data-cost="partial"
   data-amin="4"
   data-amax="12"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="911f555b4f35" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge partial">部分免費</span>
@@ -2909,13 +3015,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yu08"
+<article class="card event-card" id="yu08" data-fk="e7e3b33b66e0"
   data-region="雲林"
   data-area="中部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="e7e3b33b66e0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -2938,13 +3045,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yu09"
+<article class="card event-card" id="yu09" data-fk="b31140b899f8"
   data-region="雲林"
   data-area="中部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-25">
+  <button type="button" class="fav-btn" data-fk="b31140b899f8" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge free">免費</span>
@@ -2967,13 +3075,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="yu10"
+<article class="card event-card" id="yu10" data-fk="8298911f3645"
   data-region="雲林"
   data-area="中部"
   data-cost="paid"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-26">
+  <button type="button" class="fav-btn" data-fk="8298911f3645" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🎭 雲林縣</span>
     <span class="badge paid">付費</span>
@@ -2995,13 +3104,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://timeofftaiwan.com/zh-hant/events/6nytl3" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section></div><div class="area-block" id="area-2" data-area="南部"><h2 class="area-title orange">🌴 南部活動 <span class="n">29 項</span></h2><section class="county-block" id="sec-chiayi"><h2>🌲 嘉義市／嘉義縣 <span class="n">7 項</span></h2>
-<article class="card event-card" id="cy01"
+<article class="card event-card" id="cy01" data-fk="f895941b794e"
   data-region="嘉義"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="f895941b794e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義市</span>
     <span class="badge free">免費</span>
@@ -3024,13 +3134,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy02"
+<article class="card event-card" id="cy02" data-fk="9bcc232a8139"
   data-region="嘉義"
   data-area="南部"
   data-cost="partial"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="9bcc232a8139" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義市</span>
     <span class="badge partial">部分免費</span>
@@ -3053,13 +3164,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy03"
+<article class="card event-card" id="cy03" data-fk="e29dfc726227"
   data-region="嘉義"
   data-area="南部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="e29dfc726227" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義市</span>
     <span class="badge unknown">費用待確認</span>
@@ -3082,13 +3194,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy05"
+<article class="card event-card" id="cy05" data-fk="33e4d3ec244c"
   data-region="嘉義"
   data-area="南部"
   data-cost="paid"
   data-amin="7"
   data-amax="9"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="33e4d3ec244c" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義縣</span>
     <span class="badge paid">付費</span>
@@ -3111,13 +3224,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy06"
+<article class="card event-card" id="cy06" data-fk="90a9828fbe8e"
   data-region="嘉義"
   data-area="南部"
   data-cost="unknown"
   data-amin="2"
   data-amax="6"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="90a9828fbe8e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義縣</span>
     <span class="badge unknown">費用待確認</span>
@@ -3140,13 +3254,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy07"
+<article class="card event-card" id="cy07" data-fk="238e49832c1b"
   data-region="嘉義"
   data-area="南部"
   data-cost="paid"
   data-amin="1"
   data-amax="7"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="238e49832c1b" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義市</span>
     <span class="badge paid">付費</span>
@@ -3169,13 +3284,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="cy08"
+<article class="card event-card" id="cy08" data-fk="ae83df79d581"
   data-region="嘉義"
   data-area="南部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-25,2026-12-26">
+  <button type="button" class="fav-btn" data-fk="ae83df79d581" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot green">🌲 嘉義市</span>
     <span class="badge unknown">費用待確認</span>
@@ -3197,13 +3313,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://museum.chiayi.gov.tw/ActivitiesDetailC002000.aspx?Cond=d10c7ec7-993a-4dac-9801-d9d1de7c50e1" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-tainan"><h2>🏯 台南市 <span class="n">10 項</span></h2>
-<article class="card event-card" id="tn01"
+<article class="card event-card" id="tn01" data-fk="e88e2a53104c"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="e88e2a53104c" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3226,13 +3343,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn03"
+<article class="card event-card" id="tn03" data-fk="32041613421f"
   data-region="台南"
   data-area="南部"
   data-cost="partial"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="32041613421f" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge partial">部分免費</span>
@@ -3255,13 +3373,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn04"
+<article class="card event-card" id="tn04" data-fk="671da6916486"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="671da6916486" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3284,13 +3403,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn06"
+<article class="card event-card" id="tn06" data-fk="4f732ee992dc"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-18">
+  <button type="button" class="fav-btn" data-fk="4f732ee992dc" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3313,13 +3433,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn07"
+<article class="card event-card" id="tn07" data-fk="66e0082a7e0b"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="66e0082a7e0b" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3342,13 +3463,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn08"
+<article class="card event-card" id="tn08" data-fk="a758ae7f508e"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="a758ae7f508e" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3371,13 +3493,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn09"
+<article class="card event-card" id="tn09" data-fk="9d863d7d9397"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="9d863d7d9397" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3400,13 +3523,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn10"
+<article class="card event-card" id="tn10" data-fk="2cdcf61a72c0"
   data-region="台南"
   data-area="南部"
   data-cost="unknown"
   data-amin="3"
   data-amax="10"
   data-dates="2026-12-19">
+  <button type="button" class="fav-btn" data-fk="2cdcf61a72c0" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge unknown">費用待確認</span>
@@ -3429,13 +3553,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn11"
+<article class="card event-card" id="tn11" data-fk="bcbd9ce6fe5a"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-24">
+  <button type="button" class="fav-btn" data-fk="bcbd9ce6fe5a" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3458,13 +3583,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="tn12"
+<article class="card event-card" id="tn12" data-fk="cd45f83700a8"
   data-region="台南"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-25">
+  <button type="button" class="fav-btn" data-fk="cd45f83700a8" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot yellow">🏯 台南市</span>
     <span class="badge free">免費</span>
@@ -3486,13 +3612,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://xinying-culture.tainan.gov.tw/index.php?did=964&amp;inter=activity" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-kaohsiung"><h2>🚢 高雄市 <span class="n">7 項</span></h2>
-<article class="card event-card" id="ks01"
+<article class="card event-card" id="ks01" data-fk="f561e7eaa63a"
   data-region="高雄"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="f561e7eaa63a" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge free">免費</span>
@@ -3515,13 +3642,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks02"
+<article class="card event-card" id="ks02" data-fk="6e5ac8df8cd5"
   data-region="高雄"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="6e5ac8df8cd5" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge free">免費</span>
@@ -3544,13 +3672,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks03"
+<article class="card event-card" id="ks03" data-fk="74146c1c8667"
   data-region="高雄"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-19,2026-12-20,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="74146c1c8667" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge free">免費</span>
@@ -3573,13 +3702,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks05"
+<article class="card event-card" id="ks05" data-fk="b9672f32457d"
   data-region="高雄"
   data-area="南部"
   data-cost="paid"
   data-amin="2"
   data-amax="8"
   data-dates="2026-12-14,2026-12-17,2026-12-18,2026-12-19,2026-12-20">
+  <button type="button" class="fav-btn" data-fk="b9672f32457d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge paid">付費</span>
@@ -3602,13 +3732,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks07"
+<article class="card event-card" id="ks07" data-fk="790862ba796d"
   data-region="高雄"
   data-area="南部"
   data-cost="free"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="790862ba796d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge free">免費</span>
@@ -3631,13 +3762,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks08"
+<article class="card event-card" id="ks08" data-fk="bb45750b0fae"
   data-region="高雄"
   data-area="南部"
   data-cost="paid"
   data-amin="3"
   data-amax="12"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="bb45750b0fae" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge paid">付費</span>
@@ -3660,13 +3792,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="ks09"
+<article class="card event-card" id="ks09" data-fk="bb78e9a135b1"
   data-region="高雄"
   data-area="南部"
   data-cost="unknown"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="bb78e9a135b1" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot blue">🚢 高雄市</span>
     <span class="badge unknown">費用待確認</span>
@@ -3688,13 +3821,14 @@ html.js body.tab-book #events-pane { display: none; }
     <a class="more" href="https://kpmc.com.tw/program/2026%e5%b9%b412%e6%9c%88%e5%b8%82%e9%9b%86%e5%85%ac%e5%91%8a/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section><section class="county-block" id="sec-pingtung"><h2>🏖️ 屏東縣 <span class="n">5 項</span></h2>
-<article class="card event-card" id="pt01"
+<article class="card event-card" id="pt01" data-fk="6324548bac27"
   data-region="屏東"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="6324548bac27" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge free">免費</span>
@@ -3717,13 +3851,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="pt02"
+<article class="card event-card" id="pt02" data-fk="ae6eade949d3"
   data-region="屏東"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="ae6eade949d3" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge free">免費</span>
@@ -3746,13 +3881,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="pt03"
+<article class="card event-card" id="pt03" data-fk="e7e4eb81a254"
   data-region="屏東"
   data-area="南部"
   data-cost="paid"
   data-amin="8"
   data-amax="12"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="e7e4eb81a254" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge paid">付費</span>
@@ -3775,13 +3911,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="pt05"
+<article class="card event-card" id="pt05" data-fk="7791c8c9a687"
   data-region="屏東"
   data-area="南部"
   data-cost="free"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-20">
+  <button type="button" class="fav-btn" data-fk="7791c8c9a687" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge free">免費</span>
@@ -3804,13 +3941,14 @@ html.js body.tab-book #events-pane { display: none; }
   </div>
 </article>
 
-<article class="card event-card" id="pt06"
+<article class="card event-card" id="pt06" data-fk="4ffb925dd9fe"
   data-region="屏東"
   data-area="南部"
   data-cost="partial"
   data-amin="0"
   data-amax="99"
   data-dates="2026-12-26,2026-12-27">
+  <button type="button" class="fav-btn" data-fk="4ffb925dd9fe" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
   <div class="card-top">
     <span class="county-dot orange">🏖️ 屏東縣</span>
     <span class="badge partial">部分免費</span>
@@ -3995,7 +4133,8 @@ html.js body.tab-book #events-pane { display: none; }
     });
     if (dSel) u.searchParams.set("d", dSel[0] === dSel[1] ? dSel[0] : dSel[0] + "~" + dSel[1]);
     else u.searchParams.delete("d");
-    if (document.body.classList.contains("tab-book")) u.searchParams.set("tab", "book");
+    var tb = document.body.classList.contains("tab-book") ? "book" : (document.body.classList.contains("tab-fav") ? "fav" : "");
+    if (tb) u.searchParams.set("tab", tb);
     else u.searchParams.delete("tab");
     history.replaceState(null, "", u.pathname + u.search + u.hash);
   }
@@ -4075,15 +4214,116 @@ html.js body.tab-book #events-pane { display: none; }
     }
   }
 
+  // ===== 分頁＋我的最愛 =====
+  var FAV_KEY = "tt_fav_v1";
+  var memFav = {};
+  var storeOk = true;
+  function favLoad() {
+    try {
+      var raw = window.localStorage.getItem(FAV_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      if (o && typeof o === "object" && !Array.isArray(o)) { memFav = o; }
+      else if (Array.isArray(o)) { memFav = {}; o.forEach(function (k) { memFav[k] = 1; }); }
+    } catch (err) { storeOk = false; }
+    return memFav;
+  }
+  function favSave() {
+    try { window.localStorage.setItem(FAV_KEY, JSON.stringify(memFav)); } catch (err) { storeOk = false; }
+  }
+  favLoad();
+
+  var hasBook = !!qs("#bookahead");
+  var favPane = qs("#favpane");
+  var favList = qs("#fav-list");
+  var favEmpty = qs("#fav-empty");
+
+  function issueCards() {
+    // 本期所有原始卡片（活動＋搶先預約），不含收藏頁裡複製出來的
+    return qsa("#bookahead .card[data-fk], #events-pane .card[data-fk]");
+  }
+
+  function favKeysHere() {
+    var seen = {}, keys = [];
+    issueCards().forEach(function (c) {
+      var k = c.getAttribute("data-fk");
+      if (memFav[k] && !seen[k]) { seen[k] = 1; keys.push(k); }
+    });
+    return keys;
+  }
+
+  function paintHearts() {
+    qsa(".fav-btn").forEach(function (b) {
+      var on = !!memFav[b.getAttribute("data-fk")];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "從我的最愛移除" : "加入我的最愛");
+      var ico = qs(".fav-ico", b);
+      if (ico) ico.textContent = on ? "❤️" : "♡︎";
+    });
+    var n = favKeysHere().length;
+    var nEl = qs("#fav-n");
+    if (nEl) nEl.textContent = String(n);
+    return n;
+  }
+
+  function renderFav() {
+    if (!favList) return;
+    var keys = favKeysHere();
+    var have = {};
+    qsa(".fav-clone", favList).forEach(function (c) {
+      var k = c.getAttribute("data-fk");
+      if (memFav[k] && !have[k]) have[k] = c; else c.parentNode.removeChild(c);
+    });
+    var done = {};
+    issueCards().forEach(function (c) {
+      var k = c.getAttribute("data-fk");
+      if (!memFav[k] || have[k] || done[k]) return;
+      done[k] = 1;
+      var cl = c.cloneNode(true);
+      cl.removeAttribute("id");
+      var isBa = cl.classList.contains("ba-card");
+      cl.classList.remove("event-card", "ba-card", "is-hidden");
+      cl.classList.add("fav-clone");
+      if (isBa) cl.classList.add("fav-ba");
+      qsa(".fav-btn", cl).forEach(bindHeart);
+      favList.appendChild(cl);
+    });
+    if (favEmpty) favEmpty.style.display = keys.length ? "none" : "";
+    paintHearts();
+  }
+
+  function toggleFav(k) {
+    if (memFav[k]) delete memFav[k]; else memFav[k] = Date.now();
+    favSave();
+    if (document.body.classList.contains("tab-fav")) renderFav(); else paintHearts();
+  }
+
+  function bindHeart(b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFav(b.getAttribute("data-fk"));
+    });
+  }
+  qsa(".fav-btn").forEach(bindHeart);
+
+  window.addEventListener("storage", function (e) {
+    if (e.key !== FAV_KEY) return;
+    favLoad();
+    if (document.body.classList.contains("tab-fav")) renderFav(); else paintHearts();
+  });
+
   function setTab(name, scroll) {
-    var book = name === "book";
-    document.body.classList.toggle("tab-book", book);
-    document.body.classList.toggle("tab-events", !book);
+    if (name === "book" && !hasBook) name = "events";
+    if (name !== "book" && name !== "fav") name = "events";
+    document.body.classList.toggle("tab-book", name === "book");
+    document.body.classList.toggle("tab-fav", name === "fav");
+    document.body.classList.toggle("tab-events", name === "events");
     qsa(".tabbtn").forEach(function (b) {
-      var on = b.getAttribute("data-tab") === (book ? "book" : "events");
+      var on = b.getAttribute("data-tab") === name;
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    if (name === "fav") renderFav(); else paintHearts();
     if (scroll) {
       var bar = qs("#tabs");
       if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: "start" });
@@ -4098,7 +4338,7 @@ html.js body.tab-book #events-pane { display: none; }
     });
   });
 
-  setTab(params.get("tab") === "book" ? "book" : "events", false);
+  setTab(params.get("tab"), false);
 
   apply();
   // 讓已選日期捲到看得見的位置
