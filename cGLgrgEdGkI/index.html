@@ -302,6 +302,11 @@ html.js #picks.is-hidden { display: none; }
 }
 html.js .empty.show { display: block; }
 
+.video-btn { display: inline-block; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); color: #fff; font-weight: 800; font-size: 13.5px; padding: 7px 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 3px 0 rgba(90,60,20,.12); white-space: nowrap; }
+.video-first { margin-top: 14px; }
+.video-first-title { margin: 0 2px 10px; padding: 8px 14px; border-radius: 16px; font-size: 19px; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); color: #fff; }
+.video-first-title .n { font-size: 13px; font-weight: 800; background: rgba(255,255,255,.28); border-radius: 999px; padding: 2px 9px; margin-left: 6px; }
+html.js .video-first.is-empty { display: none; }
 .klook-btn { display: inline-block; background: var(--orange); color: #fff; font-weight: 800; font-size: 13.5px; padding: 7px 14px; border-radius: 999px; text-decoration: none; margin-right: 8px; box-shadow: 0 3px 0 rgba(90,60,20,.12); }
 /* Upcoming / notes / footer */
 .soon { list-style: none; margin: 0; padding: 0; }
@@ -470,6 +475,37 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="tabs-wrap" id="tabs"><div class="tabs" role="tablist" aria-label="內容分頁"><button type="button" class="tabbtn on" data-tab="events" role="tab" aria-selected="true" aria-controls="events-pane" id="tab-events">🔍 找活動</button><button type="button" class="tabbtn" data-tab="book" role="tab" aria-selected="false" aria-controls="bookahead" id="tab-book">⏰ 本期要搶先預約（20）</button><button type="button" class="tabbtn" data-tab="fav" role="tab" aria-selected="false" aria-controls="favpane" id="tab-fav">❤️ 我的最愛（<span id="fav-n">0</span>）</button></div></div>
 <section id="bookahead" role="tabpanel" aria-labelledby="tab-book"><h2 class="sec">⏰ 本期要搶先預約</h2><p class="intro">活動在後面，但報名就在這兩週，要去的記得先搶位！</p>
 
+<article class="card ba-card" id="ba-ba01" data-fk="1e678ce4e853"
+  data-region="台北"
+  data-area="北部"
+  data-cost="free"
+  data-amin="0"
+  data-amax="99">
+  <button type="button" class="fav-btn" data-fk="1e678ce4e853" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
+  <div class="card-top">
+    <span class="county-dot blue">🏙️ 台北市</span>
+    <span class="badge free">免費</span>
+  </div>
+  <h3 class="card-title">「臺北・日常」× teamLab《彩繪城鎮／Sketch Town》特別展區（免費預約）</h3>
+  <p class="book-line">⏰ 12/22（二）起試營運免費開放線上預約，2027/1/11 正式開幕，熱門假日名額記得提早卡位</p>
+  <ul class="meta">
+    <li><span class="k">活動日期</span><span><b>12/22（二）起試營運、2027/1/11（一）正式開幕（常設展，週一及春節休館）</b></span></li>
+    <li><span class="k">時間</span><span>teamLab 特別展區 09:30–11:30、13:00–16:30（國定假日照常開放）</span></li>
+    <li><span class="k">地點</span><span>臺北市政府 西區3樓（信義區市府路1號）</span></li>
+    <li><span class="k">費用</span><span class="fee-free">免費（需線上預約入場，展區提供限量圖畫紙免費彩繪）</span></li>
+    <li><span class="k">報名</span><span>透過臺北市政府青年局 LINE 預約網站免費預約場次</span></li>
+    <li><span class="k">適合</span><span>全齡親子 <span class="hint">年齡為建議值</span></span></li>
+  </ul>
+  <p class="desc">臺北市政府青年局攜手 teamLab 打造的免費常設互動展區！孩子畫的汽車、建築與飛碟掃描後會立體出現在巨大城鎮裡，免費場次熱門，記得提早線上預約。</p>
+  <p class="card-note">官方展覽介紹頁：https://futurepark.teamlab.art/zh-hant/places/taipei-city-town/ ；teamLab 特別展區不可推嬰兒車入內。</p>
+  <div class="card-foot">
+    
+    
+    <a class="video-btn" href="https://www.instagram.com/reel/DhVWzT4R146/?jplx=OTI3dmpremU5NHRh" target="_blank" rel="noopener noreferrer">🎬 看高個媽咪實拍影片 →</a>
+    <a class="more" href="https://youth-gov-taipei.linebot.tw/" target="_blank" rel="noopener">看活動資訊 →</a>
+  </div>
+</article>
+
 <article class="card ba-card" id="ba-ba04" data-fk="82dd72c8c30c"
   data-region="台北"
   data-area="北部"
@@ -495,6 +531,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">招生對象與各課程剩餘名額請以臺北市教育局官方報名系統公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://dailyview.tw/popular/detail/34238" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -524,6 +561,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">大學教授設計的STEM科學課程，免費參加還附午餐；南投市、草屯鎮學校由家長自行報名，其他偏鄉學校由校方推薦。</p>
   <p class="card-note">限南投縣國小四到六年級；錄取名單 1/5 公告。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.kaofamilyfoundation.org.tw/news/20261201-14177/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -556,6 +594,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/247083-dragon-ball-rise-of-heroes-pingtung/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://verybaby.tw/trip/19099" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -586,6 +625,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://n.yam.com/Article/20261224303185" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -614,6 +654,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">看故事、畫故事、演故事：跟著老師認識紙芝居，孩子化身小小辯士，畫出自己的故事圖卡再上台分享。</p>
   <p class="card-note">每組僅限 1 位學童，1 組含 1 位學童與 1～2 位家長。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://event.culture.tw/mocweb/reg/NTM/Detail.init.ctr?actId=60176" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -646,6 +687,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ksml.edu.tw/ReaderRegist/Details.aspx?Parser=99,8,1337,,,,,6763" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -676,37 +718,8 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/81174-dinosaur-tcap/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://n.yam.com/Article/20261220729576" target="_blank" rel="noopener">看活動資訊 →</a>
-  </div>
-</article>
-
-<article class="card ba-card" id="ba-ba01" data-fk="1e678ce4e853"
-  data-region="台北"
-  data-area="北部"
-  data-cost="free"
-  data-amin="0"
-  data-amax="99">
-  <button type="button" class="fav-btn" data-fk="1e678ce4e853" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
-  <div class="card-top">
-    <span class="county-dot blue">🏙️ 台北市</span>
-    <span class="badge free">免費</span>
-  </div>
-  <h3 class="card-title">「臺北・日常」× teamLab《彩繪城鎮／Sketch Town》特別展區（免費預約）</h3>
-  <p class="book-line">⏰ 12/22（二）起試營運免費開放線上預約，2027/1/11 正式開幕，熱門假日名額記得提早卡位</p>
-  <ul class="meta">
-    <li><span class="k">活動日期</span><span><b>12/22（二）起試營運、2027/1/11（一）正式開幕（常設展，週一及春節休館）</b></span></li>
-    <li><span class="k">時間</span><span>teamLab 特別展區 09:30–11:30、13:00–16:30（國定假日照常開放）</span></li>
-    <li><span class="k">地點</span><span>臺北市政府 西區3樓（信義區市府路1號）</span></li>
-    <li><span class="k">費用</span><span class="fee-free">免費（需線上預約入場，展區提供限量圖畫紙免費彩繪）</span></li>
-    <li><span class="k">報名</span><span>透過臺北市政府青年局 LINE 預約網站免費預約場次</span></li>
-    <li><span class="k">適合</span><span>全齡親子 <span class="hint">年齡為建議值</span></span></li>
-  </ul>
-  <p class="desc">臺北市政府青年局攜手 teamLab 打造的免費常設互動展區！孩子畫的汽車、建築與飛碟掃描後會立體出現在巨大城鎮裡，免費場次熱門，記得提早線上預約。</p>
-  <p class="card-note">官方展覽介紹頁：https://futurepark.teamlab.art/zh-hant/places/taipei-city-town/ ；teamLab 特別展區不可推嬰兒車入內。</p>
-  <div class="card-foot">
-    
-    
-    <a class="more" href="https://youth-gov-taipei.linebot.tw/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
 
@@ -734,6 +747,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">科博館寒假動態科學活動，限國小中高年級到國一。</p>
   <p class="card-note">科博館同頁另有免費的「AI科學影像生成與設計思考工作坊」（國小4–6年級，1/23、1/30），報名時間請看官網。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.nmns.edu.tw/ch/information/news/News-002810/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -766,6 +780,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://tixfun.com/UTK0201_04?AGId=Q02BNNYD" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -794,6 +809,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">羊年主題體驗營：從羊的神話故事、身體構造到園內羊家族，保育員帶著觀察台灣野山羊與各種羚羊。</p>
   <p class="card-note">活動當天禁止拍照、請勿攜帶3C；諮詢 (02)2938-2300 分機 501。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&amp;s=96A95E34BB6A3FEE&amp;sms=9D72E82EC16F3E64" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -826,6 +842,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ncfta.gov.tw/News_Content3.aspx?n=2802&amp;s=264328" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -854,6 +871,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">科學、程式、積木、料理、數學與館外體驗等數十門課，年級與日期不同，先看孩子年級再選課。</p>
   <p class="card-note">報名開始日 12/3 在本期之前，列在這裡是因為名額仍在搶；各課餘額以報名系統為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://education.nstm.gov.tw/wintercamp/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -886,6 +904,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.opentix.life/event/2109942929061113857" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -914,6 +933,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">孩子穿上迷你解說員背心，學企鵝與潮間帶解說，夜宿展館、隔天晨喚，結業拿證書。</p>
   <p class="card-note">梯次日期放在官網圖片裡，我沒辦法逐一核對，請以官方預約頁為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.aquarium.com.tw/experience.asp?ID=348" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -946,6 +966,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ntsec.gov.tw/article/detail.aspx?a=6159" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -974,6 +995,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">大手牽小手的海洋親子營：認識海洋科學家與仿生科技、逛展廳與漁村漁港，再 DIY 一架水下滑翔機。</p>
   <p class="card-note">親子共同參與時，家長及學童都須報名；開放預約日期官方未載明。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://nmmst.fonticket.com/ticket/lqJNda6Bz0a4ex1v" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1006,6 +1028,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://action.tjnp.gov.tw/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1034,6 +1057,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">兩天動手組裝全向移動足球機器人，學機械結構、電路與 App 程式操控，營隊每日備有午餐。</p>
   <p class="card-note">連續兩天營隊，不能只參加一天；材料費不退還。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.accupass.com/event/2611250244532074302764" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1066,6 +1090,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/259614-momomini/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://verybaby.tw/trip/19072" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article></section>
@@ -1164,7 +1189,38 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   </section>
 
   <div class="empty" id="empty">這個條件目前沒有符合的活動，換一天或換一個圖示再看看吧。</div>
-  <div class="area-block" id="area-0" data-area="北部"><h2 class="area-title blue">🏙️ 北部活動 <span class="n">64 項</span></h2><section class="county-block" id="sec-taipei"><h2>🏙️ 台北市 <span class="n">40 項</span></h2>
+  <section class="video-first" id="video-first"><h2 class="video-first-title">🎬 高個媽咪實拍影片活動 <span class="n">1 項</span></h2>
+<article class="card event-card" id="tp02" data-fk="07740c268a6d"
+  data-region="台北"
+  data-area="北部"
+  data-cost="free"
+  data-amin="0"
+  data-amax="99"
+  data-dates="2026-12-29,2026-12-30,2026-12-31,2027-01-01,2027-01-02,2027-01-03,2027-01-05,2027-01-06,2027-01-07,2027-01-08,2027-01-09,2027-01-10">
+  <button type="button" class="fav-btn" data-fk="07740c268a6d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
+  <div class="card-top">
+    <span class="county-dot blue">🏙️ 台北市</span>
+    <span class="badge free">免費</span>
+  </div>
+  <h3 class="card-title">「臺北・日常」× teamLab《彩繪城鎮／Sketch Town》特別展區</h3>
+  <ul class="meta">
+    <li><span class="k">日期</span><span>12/22（二）起試營運、2027/1/11（一）正式開幕（每週一及春節休館，國定假日照常開放） <span class="dtype both">平日＋週末</span></span></li>
+    <li><span class="k">時間</span><span>「臺北・日常」展場 09:00–17:00；teamLab 特別展區 09:30–11:30、13:00–16:30</span></li>
+    <li><span class="k">地點</span><span>臺北市政府 西區3樓（信義區市府路1號，捷運市政府站／台北101世貿站）</span></li>
+    <li><span class="k">費用</span><span class="fee-free">免費（展區提供限量圖畫紙免費彩繪，需線上預約）</span></li>
+    <li><span class="k">報名</span><span>teamLab 特別展區採線上免費預約：https://youth-gov-taipei.linebot.tw/</span></li>
+    <li><span class="k">適合</span><span>全齡（非常適合親子共創） <span class="hint">年齡為建議值</span></span></li>
+  </ul>
+  <p class="desc">臺北市政府青年局攜手 teamLab 打造常設互動展區！孩子在紙上彩繪汽車、建築、飛碟等圖案後掃描，作品就會立體飛進眼前巨大的數位城鎮中移動，免費就能玩到 teamLab 經典作品。</p>
+  <p class="card-note">teamLab 特別展區不可推嬰兒車進入（請依指示停放外圍）；展場內無洗手間與垃圾桶，建議入場前先帶孩子上廁所。同時已列入「⏰ 本期要搶先預約」。</p>
+  <div class="card-foot">
+    
+    
+    <a class="video-btn" href="https://www.instagram.com/reel/DhVWzT4R146/?jplx=OTI3dmpremU5NHRh" target="_blank" rel="noopener noreferrer">🎬 看高個媽咪實拍影片 →</a>
+    <a class="more" href="https://futurepark.teamlab.art/zh-hant/places/taipei-city-town/" target="_blank" rel="noopener">看活動資訊 →</a>
+  </div>
+</article></section>
+  <div class="area-block" id="area-0" data-area="北部"><h2 class="area-title blue">🏙️ 北部活動 <span class="n">64 項</span></h2><section class="county-block" id="sec-taipei" data-region="台北"><h2>🏙️ 台北市 <span class="n">40 項</span></h2>
 <article class="card event-card" id="tp01" data-fk="0c09521d9f08"
   data-region="台北"
   data-area="北部"
@@ -1189,6 +1245,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">捷運站陽光大廳大耶誕樹＋公園燈區，12/12有耶誕音樂會。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.travel.taipei/zh-tw/event-calendar/details/66401" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1221,6 +1278,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.travel.taipei/zh-tw/event-calendar/details/66399" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1249,6 +1307,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">聽心跳、交換角色、做小書，親子一起找身邊的愛。</p>
   <p class="card-note">票價未在展覽頁列出，請以北美館參觀資訊為準</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.tfam.museum/Exhibition/Exhibition_Special.aspx?ddlLang=zh-tw&amp;id=816" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1281,6 +1340,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ntsec.gov.tw/article/detail.aspx?a=6182" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1309,6 +1369,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">紫色調的8公尺機械耶誕樹停滿發光紫蝴蝶，12/11魔法城堡巨船登場，12/18動物精靈加入，完整造景到齊。</p>
   <p class="card-note">分階段登場：11/28 耶誕森林與8公尺機械耶誕樹、12/11 七公尺魔法城堡巨船、12/18 動物精靈加入；現場另有定時耶誕燈光秀（場次官方未公布）</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.taipei-101.com.tw/tw/event/content/e20261124001-2026-Taipei-101-Christmas-Fantasy-Tour" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1341,6 +1402,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.redhouse.taipei/eventsCT.aspx?id=310" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1369,6 +1431,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">17大百貨、80多處耶誕燈飾和空橋串成城市燈廊，邊逛邊集章還能抽百貨禮券。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.tcooc.gov.taipei/News_Content.aspx?n=5315909B7F9DD212&amp;s=BBA072613CAB30EA&amp;sms=9D72E82EC16F3E64" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1401,6 +1464,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/157475-tomica-taipei/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://leinternational.kktix.cc/events/a09bc39b" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1429,6 +1493,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">16公尺見方五面投影，走進幾米《頭碰頭說說話》繪本世界，聖誕夜開展。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.huashan1914.com/exhibition/%E3%80%8A%E8%88%87%E5%B9%BE%E7%B1%B3%E9%A0%AD%E7%A2%B0%E9%A0%AD%E3%80%8B%E5%85%A8%E5%A2%83%E5%BC%8F%E6%B2%89%E6%B5%B8%E4%BA%92%E5%8B%95%E5%B1%95" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1461,6 +1526,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ctbcfinancialpark.com/Activity/Detail/448?category=2" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1489,6 +1555,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">77棵造型聖誕樹圍繞「星願奇蹟之樹」，搭配3米暖白瀑布燈幕，還有星空搖擺椅、雪橇等打卡點，可以領星願卡寫下心願。</p>
   <p class="card-note">12/24–27有限時耶誕市集。媒體報導現場採總量管制及分流入場，每日15:00–16:00暫停開放清場，以現場公告為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.motc.gov.tw/ch/app/data/view?id=14&amp;module=news&amp;serno=0857f580-0a40-49e4-82cb-f5520bee3179" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1521,6 +1588,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://tam.gov.taipei/News_Content.aspx?n=FDDB39DE55129338&amp;s=063376A534972201&amp;sms=E409E76408C56495" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1549,6 +1617,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">史努比和花生漫畫夥伴化身音樂主角，有「史努比與明日之星」「炫光派對」「史努比舞會」三大場景，旁邊人行道還有繽紛旋律大道。</p>
   <p class="card-note">與4樓《魔法動物城堡》是不同裝置，兩個都可以逛。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://travel.taipei/zh-tw/news/details/68494" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1581,6 +1650,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.mitsui-shopping-park.com.tw/lalaport/nangang/tw/news_detail.html?id=3e55470a" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1609,6 +1679,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">9公尺巨型坐姿威利氣偶「威利的旅行書」，加上威利冒險之門、放大鏡、躲貓貓等5區裝置，帶孩子一起找威利。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=4B98A2B9E55F68F1" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1641,6 +1712,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://news.tvbs.com.tw/life/4065114" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1669,6 +1741,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">24米科技聖誕樹搭配總部大樓外牆燈光展演，12/22晚上還有「星光之夜」聖誕派對。</p>
   <p class="card-note">12/22（二）18:00–20:30「凱基聖誕．星光之夜」有Bii畢書盡等演出。燈光秀時間出自媒體報導。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.kgichristmas.com/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1701,6 +1774,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.huashan1914.com/exhibition/%E4%B8%89%E9%BA%97%E9%B7%97%E9%96%A8%E8%9C%9C%E5%A5%BD%E6%99%82%E5%85%89%E5%BF%AB%E9%96%83%E5%BA%97" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1729,6 +1803,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">吉伊卡哇、小八貓、兔兔換上醫護人員造型，冬天的療癒診所主題快閃店。</p>
   <p class="card-note">媒體報導12/18–12/20有入場整理券，以現場公告為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.huashan1914.com/exhibition/%E3%80%8CChiikawa%20Clinic%E3%80%8D%E8%8F%AF%E5%B1%B1%E5%BF%AB%E9%96%83%E5%BA%97" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1761,6 +1836,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.huashan1914.com/exhibition/%E5%8F%B2%E5%8A%AA%E6%AF%94%E7%9A%84%E8%8B%B1%E5%80%AB%E6%BC%AB%E6%99%82%E5%85%89%E5%BF%AB%E9%96%83%E5%BA%97" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1789,6 +1865,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">穿過海浪拱門進入真珠美人魚世界，七位人魚公主主牆、巨型粉紅貝殼座椅與變身服裝展示，現場打卡可領限定貼紙。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.huashan1914.com/exhibition/%E7%9C%9F%E7%8F%A0%E7%BE%8E%E4%BA%BA%E9%AD%9APOP-UPSHOP" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1821,6 +1898,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.huashan1914.com/exhibition/San-X%20Universe%20Happiness%20to%20You" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1849,6 +1927,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">東京選物品牌Orneko與插畫家HONGAMA合作的貓咪企劃，用幽默插畫描繪5隻個性家貓的日常生活。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.huashan1914.com/exhibition/%E5%B0%8F%E5%99%A8%E7%94%9F%E6%B4%BB%E8%8F%AF%E5%B1%B1%E5%BA%97" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1881,6 +1960,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.songshanculturalpark.org/exhibition/activity/0615ab13-a65d-4c72-974b-5b378a184a8d" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -1909,6 +1989,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">入夜後巴洛克花園的歷史建築立面亮起光影投影，適合親子晚上散步賞光。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.songshanculturalpark.org/exhibition/activity/07e87658-6bea-4715-b633-5e44cd2d9e30" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -1941,37 +2022,8 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://museum.post.gov.tw/post/Postal_Museum/museum/index.jsp?ID=1525402172794&amp;control_type=page&amp;news_no=66650&amp;news_cat=10101" target="_blank" rel="noopener">看活動資訊 →</a>
-  </div>
-</article>
-
-<article class="card event-card" id="tp02" data-fk="07740c268a6d"
-  data-region="台北"
-  data-area="北部"
-  data-cost="free"
-  data-amin="0"
-  data-amax="99"
-  data-dates="2026-12-29,2026-12-30,2026-12-31,2027-01-01,2027-01-02,2027-01-03,2027-01-05,2027-01-06,2027-01-07,2027-01-08,2027-01-09,2027-01-10">
-  <button type="button" class="fav-btn" data-fk="07740c268a6d" aria-pressed="false" aria-label="加入我的最愛"><span class="fav-ico" aria-hidden="true">♡︎</span></button>
-  <div class="card-top">
-    <span class="county-dot blue">🏙️ 台北市</span>
-    <span class="badge free">免費</span>
-  </div>
-  <h3 class="card-title">「臺北・日常」× teamLab《彩繪城鎮／Sketch Town》特別展區</h3>
-  <ul class="meta">
-    <li><span class="k">日期</span><span>12/22（二）起試營運、2027/1/11（一）正式開幕（每週一及春節休館，國定假日照常開放） <span class="dtype both">平日＋週末</span></span></li>
-    <li><span class="k">時間</span><span>「臺北・日常」展場 09:00–17:00；teamLab 特別展區 09:30–11:30、13:00–16:30</span></li>
-    <li><span class="k">地點</span><span>臺北市政府 西區3樓（信義區市府路1號，捷運市政府站／台北101世貿站）</span></li>
-    <li><span class="k">費用</span><span class="fee-free">免費（展區提供限量圖畫紙免費彩繪，需線上預約）</span></li>
-    <li><span class="k">報名</span><span>teamLab 特別展區採線上免費預約：https://youth-gov-taipei.linebot.tw/</span></li>
-    <li><span class="k">適合</span><span>全齡（非常適合親子共創） <span class="hint">年齡為建議值</span></span></li>
-  </ul>
-  <p class="desc">臺北市政府青年局攜手 teamLab 打造常設互動展區！孩子在紙上彩繪汽車、建築、飛碟等圖案後掃描，作品就會立體飛進眼前巨大的數位城鎮中移動，免費就能玩到 teamLab 經典作品。</p>
-  <p class="card-note">teamLab 特別展區不可推嬰兒車進入（請依指示停放外圍）；展場內無洗手間與垃圾桶，建議入場前先帶孩子上廁所。同時已列入「⏰ 本期要搶先預約」。</p>
-  <div class="card-foot">
-    
-    
-    <a class="more" href="https://futurepark.teamlab.art/zh-hant/places/taipei-city-town/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
 
@@ -2000,6 +2052,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">跨年當晚周邊實施交通管制，建議搭捷運前往；演出順序與交管以臺北市政府公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://www.gvm.com.tw/article/135255" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -2031,6 +2084,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://supertaste.tvbs.com.tw/travel/362996" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2061,6 +2115,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/243151-national-geographic-photo-ark-20th-anniversary-exhibition/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://www.natgeomedia.com/environment/video/content-19569.html" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2089,6 +2144,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">首度來台！透過巨型螢幕與環繞音響打造「全方位影音劇場」，加上角色專區、各校專區與首度完整公開的10年原創繪圖，帶大小粉絲重溫熱血排球賽名場面。</p>
   <p class="card-note">僅限手機拍照（部分展區禁止拍照，全展區禁止錄影），場內禁止飲食及攜帶長柄雨傘。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.songshanculturalpark.org/exhibition/activity/643e7202-39bd-4162-b058-4154bf9aeebc" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2121,6 +2177,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://gnn.gamer.com.tw/detail.php?sn=316835" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2149,6 +2206,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">元旦連假在兒童新樂園看親子音樂劇！兄妹倆想幫媽媽辦生日派對卻一路闖進熱鬧的動物園，孩子可跟著節奏打拍子互動，看完還能順遊兒童新樂園。</p>
   <p class="card-note">場次與餘票以 TixFun 售票頁即時顯示為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://tixfun.com/UTK0201_?PRODUCT_ID=Q02BIA43" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2181,6 +2239,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.songshanculturalpark.org/exhibition/activity/9aad8a2c-3095-4ce4-96d6-fc8fbd624e28" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2209,6 +2268,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">元旦動物園 07:30 就開園！可以搶先享受動物園的早晨，鳥園限定「找鳥·看鳥」活動，10:30 前入鳥園和有「冠」的鳥類合照並上傳社群，就能到遊客服務中心換限量小禮物。</p>
   <p class="card-note">園區動物 9:00 後才開始活動；小禮物數量有限，換完為止。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.gov.taipei/News_Content.aspx?n=B1167F83E1FE0CD9&amp;s=B7E0007A2E3C390E" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2241,6 +2301,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://tpml.gov.taipei/News_Content.aspx?n=F969DE2A717178AE&amp;sms=9D72E82EC16F3E64&amp;s=A5025F6AFFEF74A1" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2269,6 +2330,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">親子一起摺「抽屜盒」，透過摺摺疊疊培養孩子的空間概念與手指靈活度，現場也擺放摺紙相關書籍可以借閱。</p>
   <p class="card-note">後續場次：1/31 迷你立體迷宮紙模型、3/7 陀螺摺紙。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://tpml.gov.taipei/News_Content.aspx?n=49F42C0F3A955E81&amp;sms=9D72E82EC16F3E64&amp;s=E89672B52DFA43B0" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2301,6 +2363,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://tpac.org.taipei/program/2074" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2329,6 +2392,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">巧虎和朋友走進世界名畫，幫蒙娜麗莎找回不見的微笑！活潑歌舞加上趣味互動，帶孩子認識快樂、憤怒、悲傷與幸福，練習表達和理解情緒。</p>
   <p class="card-note">桃園場 1/23–24、台南場 1/30–31、台中場 2/20–21 陸續登場。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://tpac.org.taipei/program/2109" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2361,9 +2425,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.opentix.life/program/2120402465031839745" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-newtaipei"><h2>🌉 新北市 <span class="n">8 項</span></h2>
+</article></section><section class="county-block" id="sec-newtaipei" data-region="新北"><h2>🌉 新北市 <span class="n">8 項</span></h2>
 <article class="card event-card" id="nt05" data-fk="76cdd218dea8"
   data-region="新北"
   data-area="北部"
@@ -2388,6 +2453,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">聖誕帽主燈、雪橇麋鹿和八里在地特色燈飾。</p>
   <p class="card-note">展期依八里區公所燈飾採購公告；去年亮燈時間為17:00–22:00</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.bali.ntpc.gov.tw/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2420,6 +2486,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://ntcart.museum/exhibition_content.aspx?id=H2609003" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2450,6 +2517,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://www.rti.org.tw/news?uid=3&amp;pid=1058333" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2478,6 +2546,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">新北元旦升旗有 YOYO 家族、啦啦隊表演，海山國中管樂團現場伴奏國歌，帶孩子迎接新年第一道曙光。</p>
   <p class="card-note">市民廣場周邊停車有限，建議搭乘大眾運輸。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.ntpc.gov.tw/ch/home.jsp?id=31&amp;dataserno=2676397a9d3845dab87fe70588d1a2b6" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2510,6 +2579,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ntpc.gov.tw/ch/home.jsp?id=31&amp;dataserno=2be4079b2940e19d80da245724354d83" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2538,6 +2608,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">週六下午的親子故事時間：1/2《奶奶的白房子》，1/9 先有英文故事《Mouse makes words》，接著《伊波利特的傳說》。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.ntpc.gov.tw/ch/home.jsp?id=31&amp;dataserno=c4268ce501b699049042fe9905ca08c8" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2570,6 +2641,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.xzcac.ntpc.gov.tw/xmdoc/cont?xsmsid=0G286655201682579075&amp;sid=0Q275530800723433352" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2600,9 +2672,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ntpc.gov.tw/ch/home.jsp?id=31&amp;dataserno=2be4079b2940e19dbb715bed8353042f" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-keelung"><h2>⚓ 基隆市 <span class="n">4 項</span></h2>
+</article></section><section class="county-block" id="sec-keelung" data-region="基隆"><h2>⚓ 基隆市 <span class="n">4 項</span></h2>
 <article class="card event-card" id="kl01" data-fk="51e1c4240e02"
   data-region="基隆"
   data-area="北部"
@@ -2627,6 +2700,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">沿光帶找角色拍照，完成任務可免費抽限定別針扭蛋。</p>
   <p class="card-note">點燈時間來自媒體報導</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.klcg.gov.tw/tw/klcg1/3168-325098.html" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2659,6 +2733,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.nmmst.gov.tw/chhtml/newsdetail/221/10634/0" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2687,6 +2762,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">港邊17公尺聖誕樹，穿過發光拱門從冬天走進春天花園，還有鳥鳴和花香。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://klctb.klcg.gov.tw/News_Content.aspx?n=7488&amp;s=19282" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2719,9 +2795,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://keelunghihi.com.tw/98879" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-taoyuan"><h2>✈️ 桃園市 <span class="n">4 項</span></h2>
+</article></section><section class="county-block" id="sec-taoyuan" data-region="桃園"><h2>✈️ 桃園市 <span class="n">4 項</span></h2>
 <article class="card event-card" id="ty03" data-fk="ae9335b476f3"
   data-region="桃園"
   data-area="北部"
@@ -2747,6 +2824,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://www.mnews.tw/story/mm-20261127tour001" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -2776,6 +2854,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">從藝術家吳瑪悧絞碎自己寫的書出發，用六道謎題帶孩子邊找邊猜，認識9組藝術家的創作，還有光影聲音星球。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://tmofa.tycg.gov.tw/ch/exhibitions/upcoming-exhibitions/163" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2808,6 +2887,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://supertaste.tvbs.com.tw/travel/362718" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2838,9 +2918,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ilccb.gov.tw/News_Content.aspx?n=10203&amp;s=414039" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-hsinchu"><h2>🌤️ 新竹市／新竹縣 <span class="n">4 項</span></h2>
+</article></section><section class="county-block" id="sec-hsinchu" data-region="新竹"><h2>🌤️ 新竹市／新竹縣 <span class="n">4 項</span></h2>
 <article class="card event-card" id="hc01" data-fk="ef743dfbc29c"
   data-region="新竹"
   data-area="北部"
@@ -2865,6 +2946,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">雙子座流星雨主題，車站與州廳建築光雕、3公尺巨型皮卡。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://tourism.hccg.gov.tw/events/136" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -2897,6 +2979,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://travel.udn.com/travel/story/7934/9938717" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -2926,6 +3009,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">入園票價、設施開放與散場接駁請以六福村主題遊樂園官網最新公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://www.gvm.com.tw/article/135255" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -2957,9 +3041,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.accupass.com/event/2612230900221233061242" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-yilan"><h2>♨️ 宜蘭縣 <span class="n">4 項</span></h2>
+</article></section><section class="county-block" id="sec-yilan" data-region="宜蘭"><h2>♨️ 宜蘭縣 <span class="n">4 項</span></h2>
 <article class="card event-card" id="yl01" data-fk="3cb15e12b917"
   data-region="宜蘭"
   data-area="北部"
@@ -2984,6 +3069,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">5公尺主燈與四大燈區，順遊免費足湯。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.jiaoxi-tourism.tw/index.php/zh/news/item/2118-2026" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3016,6 +3102,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.e-land.gov.tw/News_Content.aspx?n=2720&amp;s=413171" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3045,6 +3132,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">夜間氣溫偏低請備保暖衣物與雨具，交通管制以宜蘭市公所公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://news.vocofm.com/%e5%8f%b0%e7%81%a3%e6%96%b0%e8%81%9e/214368/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -3076,9 +3164,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://www.cdns.com.tw/articles/1506929" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section></div><div class="area-block" id="area-1" data-area="中部"><h2 class="area-title green">⛰️ 中部活動 <span class="n">25 項</span></h2><section class="county-block" id="sec-miaoli"><h2>🍓 苗栗縣 <span class="n">3 項</span></h2>
+</article></section></div><div class="area-block" id="area-1" data-area="中部"><h2 class="area-title green">⛰️ 中部活動 <span class="n">25 項</span></h2><section class="county-block" id="sec-miaoli" data-region="苗栗"><h2>🍓 苗栗縣 <span class="n">3 項</span></h2>
 <article class="card event-card" id="ml01" data-fk="be40d1e20718"
   data-region="苗栗"
   data-area="中部"
@@ -3103,6 +3192,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">拉拉熊與角落小夥伴主題燈區，每晚5場燈光秀。</p>
   <p class="card-note">12/19–20另有文創親子市集</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.miaoli.gov.tw/News_Content2.aspx?n=285&amp;s=1014493" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3135,6 +3225,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.miaobeiac.org/mod/course/index.php?REQUEST_ID=SAJTHC1UVXxKWXA2XS9BWQ1TAE0" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3165,9 +3256,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://n.yam.com/Article/20261224303185" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-taichung"><h2>🌸 台中市 <span class="n">12 項</span></h2>
+</article></section><section class="county-block" id="sec-taichung" data-region="台中"><h2>🌸 台中市 <span class="n">12 項</span></h2>
 <article class="card event-card" id="tc01" data-fk="d6041ccd931f"
   data-region="台中"
   data-area="中部"
@@ -3192,6 +3284,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">全台海拔最高的聖誕市集，可接梨山燈區一起玩。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.trimt-nsa.gov.tw/zh-tw/news/21564/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3224,6 +3317,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.trimt-nsa.gov.tw/zh-tw/news/20467/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3252,6 +3346,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">650盆、約20個品種的聖誕紅，紅、白、黃、噴點都有。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.nmns.edu.tw/ch/exhibitions/special-exhibitions/Exhibition-000621/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3284,6 +3379,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.ttdac.taichung.gov.tw/nc5180616820596583176/ncArticleContent" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3312,6 +3408,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">17公尺「童話奇想曲」主燈＋糖果薑餅屋，柳川有童話茶會燈景和水舞秀。</p>
   <p class="card-note">週五至週日晚上舊台中火車站前廣場有藝文表演</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.taichung.travel/zh-tw/event/activitydetail/10483" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3344,6 +3441,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://event.parklanebycmp.com/event/2026parklanechristmas_activities/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3373,6 +3471,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">資料來自媒體報導，以現場公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://taiwan17go.com/popup/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -3404,6 +3503,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://n.yam.com/Article/20261217809845" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3433,6 +3533,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">建議搭乘市府免費接駁車或大眾運輸前往，詳細動線以台中市政府公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://supertaste.tvbs.com.tw/travel/363029" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -3464,6 +3565,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://supertaste.tvbs.com.tw/travel/363029" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3492,6 +3594,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">農業部農業試驗所攜手國資圖，集結12個農業研究單位、69項研發成果！看無人機撒播蕎麥、愛乾淨的蜜蜂、不用麵粉的全米麵包，週末還有親子手作可以報名。</p>
   <p class="card-note">手作報名表：https://tarm37.pse.is/9zmy9y ；填表不等於錄取，錄取者於活動前5日收到 Email；手作費用官方未載明，以現場公告為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.nlpi.edu.tw/ActivityInfo/recap/Detail/1070" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3524,9 +3627,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.opentix.life/program/2099712528911405057" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-changhua"><h2>🏮 彰化縣 <span class="n">4 項</span></h2>
+</article></section><section class="county-block" id="sec-changhua" data-region="彰化"><h2>🏮 彰化縣 <span class="n">4 項</span></h2>
 <article class="card event-card" id="ch01" data-fk="12926dd6b11b"
   data-region="彰化"
   data-area="中部"
@@ -3551,6 +3655,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">全台首次米飛兔大型光影展，還有限定快閃店。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.chcg.gov.tw/ch2/active.aspx?bull_id=441738" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3583,6 +3688,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.chcg.gov.tw/DTO/general/03bulletin/bulletin04_con.aspx?bull_id=442861" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3612,6 +3718,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">周邊道路實施交通管制，詳細資訊以彰化市公所公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://www.marieclaire.com.tw/lifestyle/news/97750" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -3643,9 +3750,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://lib.bocach.gov.tw/News_Content.aspx?n=886&amp;s=55298&amp;sms=10436" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-nantou"><h2>🍵 南投縣 <span class="n">3 項</span></h2>
+</article></section><section class="county-block" id="sec-nantou" data-region="南投"><h2>🍵 南投縣 <span class="n">3 項</span></h2>
 <article class="card event-card" id="no01" data-fk="1bcbf52b6526"
   data-region="南投"
   data-area="中部"
@@ -3671,6 +3779,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">停車費與部分付費體驗依現場公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://n.yam.com/Article/20261217809845" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -3702,6 +3811,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://news.vocofm.com/%e5%8f%b0%e7%81%a3%e6%96%b0%e8%81%9e/214368/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3732,9 +3842,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://pingtungtimes.com.tw/?p=500342" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-yunlin"><h2>🎭 雲林縣 <span class="n">3 項</span></h2>
+</article></section><section class="county-block" id="sec-yunlin" data-region="雲林"><h2>🎭 雲林縣 <span class="n">3 項</span></h2>
 <article class="card event-card" id="yu01" data-fk="6f7c140ac7e9"
   data-region="雲林"
   data-area="中部"
@@ -3759,6 +3870,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">雲林首屆耶誕城，斗六大型魔法禮物盒主燈。</p>
   <p class="card-note">12/25斗六膨鼠森林公園另有免費聖誕演唱會</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.yunlin.gov.tw/News_Content.aspx?n=1244&amp;s=613373" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3791,6 +3903,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://news.vocofm.com/%e5%8f%b0%e7%81%a3%e6%96%b0%e8%81%9e/214368/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3821,9 +3934,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://life.tw/new-year-eve" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section></div><div class="area-block" id="area-2" data-area="南部"><h2 class="area-title orange">🌴 南部活動 <span class="n">31 項</span></h2><section class="county-block" id="sec-chiayi"><h2>🌲 嘉義市／嘉義縣 <span class="n">3 項</span></h2>
+</article></section></div><div class="area-block" id="area-2" data-area="南部"><h2 class="area-title orange">🌴 南部活動 <span class="n">31 項</span></h2><section class="county-block" id="sec-chiayi" data-region="嘉義"><h2>🌲 嘉義市／嘉義縣 <span class="n">3 項</span></h2>
 <article class="card event-card" id="cy09" data-fk="66c06ddb8edb"
   data-region="嘉義"
   data-area="南部"
@@ -3848,6 +3962,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">粉紅色城堡換上粉紅聖誕布置，有粉紅許願樹、可可王國大冒險闖關，週末和連假下午3點還能和角色互動、看泡泡雪。</p>
   <p class="card-note">12/25有粉紅哈雷老公公發糖等活動。耶誕DIY另收費：巧克力棒棒糖200元、彩繪餅乾300元（入園需另購門票）。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.otherworld.com.tw/newsdetail_tw.php?id=6823" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3880,6 +3995,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.chiayi.gov.tw/News_Content.aspx?n=455&amp;sms=9150&amp;s=960973" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3910,9 +4026,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://supertaste.tvbs.com.tw/travel/362996" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-tainan"><h2>🏯 台南市 <span class="n">7 項</span></h2>
+</article></section><section class="county-block" id="sec-tainan" data-region="台南"><h2>🏯 台南市 <span class="n">7 項</span></h2>
 <article class="card event-card" id="tn01" data-fk="e88e2a53104c"
   data-region="台南"
   data-area="南部"
@@ -3937,6 +4054,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">河樂廣場「滿穗」和新營「新芽」兩棵聖誕樹，可以走進樹裡拍AR照。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.twtainan.net/zh-tw/event/activitydetail/7632/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -3969,6 +4087,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://www.tainanoutlook.com/activities/498667312" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -3998,6 +4117,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">資料來自媒體報導，以現場公告為準。12/18 18:30於月港廣濟宮王爺廟廟埕開幕。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://travel.ettoday.net/article/3288616.htm" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -4029,6 +4149,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://life.tw/new-year-eve" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4057,6 +4178,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">第八屆龍崎光節空山祭，夜晚在虎形山公園的山林裡跟著角色「山息」穿越不同地景光影藝術，元旦連假與週末都能安排夜遊。</p>
   <p class="card-note">全程半數以上路線為階梯及上下斜坡，不適合輪椅或推車；天候不佳可能停展。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.opentix.life/program/2119633545334366208" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4089,6 +4211,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25596" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4119,9 +4242,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://culture.tainan.gov.tw/act_month/Details?Parser=99,5,44,,,,25615" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-kaohsiung"><h2>🚢 高雄市 <span class="n">14 項</span></h2>
+</article></section><section class="county-block" id="sec-kaohsiung" data-region="高雄"><h2>🚢 高雄市 <span class="n">14 項</span></h2>
 <article class="card event-card" id="ks01" data-fk="f561e7eaa63a"
   data-region="高雄"
   data-area="南部"
@@ -4146,6 +4270,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">26公尺聖誕樹每晚飄雪秀，12/19–27聖誕黃金週連續9天在中央公園開唱。</p>
   <p class="card-note">12/19 Gummy B、12/20芒果醬（經發局公布卡司）</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://edbkcg.kcg.gov.tw/News_Content.aspx?n=FA86438944BB37E5&amp;s=ABFCA53AB6A02D77&amp;sms=4773608F226124D4" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4178,6 +4303,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://kpmc.com.tw/program/2026-kmc-xmas/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4206,6 +4332,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">從吃飯、玩遊戲、做夢找藝術靈感，有很多可以動手的互動區。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.kmfa.gov.tw/ExhibitionDetailC001100.aspx?Cond=8d30948c-6b93-4a67-b25c-22b4de6fc25b" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4238,6 +4365,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.nstm.gov.tw/ActivitiesDetailC001110.aspx?Cond=18d9b720-9079-43b6-81a7-9a2eaa6725be" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4266,6 +4394,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">露咖貓五週年快閃，展出角色設定、巨型魔法花氣偶，駁二限定韓式拍貼機可拍紀念照（拍貼費用依現場）。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://pier2.khcc.gov.tw/activity/info/2027/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4298,6 +4427,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://pier2.khcc.gov.tw/exhibition/info/2033/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4326,6 +4456,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">姆明與小美在深藍夜空下看流星的「冬日星空」主題快閃店，有超大扭蛋機、DIY手作體驗與拍照打卡點。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://pier2.khcc.gov.tw/exhibition/info/2034/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4358,6 +4489,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://pier2.khcc.gov.tw/exhibition/info/2032/" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4386,6 +4518,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">以陪伴與野餐時光為主題的咖波小浪漫快閃店，走進咖波的世界慢慢放鬆。</p>
   
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://pier2.khcc.gov.tw/exhibition/info/2063/" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4418,6 +4551,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/228488-mundo-pixar-experience/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://mundopixar.com/zh-tw/cities/Kaohsiung" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4447,6 +4581,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">建議搭高雄捷運紅線至凱旋站步行前往，交管與輕軌調整以高雄市政府公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://applealmond.com/posts/336233" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -4478,6 +4613,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://life.tw/new-year-eve" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4507,6 +4643,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">12/27前買早鳥票現省80元！已同步列入「⏰ 本期要搶先預約」提醒。實際人流管制與票況以寬宏售票系統為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://yololab.net/archives/jurassic-dinosaur-kaohsiung-exhibition-2026-guide" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -4538,9 +4675,10 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.npac-weiwuying.org/programs/6b28c8ff3229ee2dae60098f?lang=zh" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
-</article></section><section class="county-block" id="sec-pingtung"><h2>🏖️ 屏東縣 <span class="n">7 項</span></h2>
+</article></section><section class="county-block" id="sec-pingtung" data-region="屏東"><h2>🏖️ 屏東縣 <span class="n">7 項</span></h2>
 <article class="card event-card" id="pt01" data-fk="6324548bac27"
   data-region="屏東"
   data-area="南部"
@@ -4565,6 +4703,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">10公尺禮物盒主燈秀，週末有泡泡飄雪和聖誕老人遊行發小禮物。</p>
   <p class="card-note">12/25–27聖誕小工坊已報名額滿</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.amazing-pingtung.com/ptcm" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4597,6 +4736,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.amazing-pingtung.com/ptcm" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4626,6 +4766,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="card-note">活動時間與周邊交通管制以屏東縣政府公告為準。</p>
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
+    
     
     <a class="more" href="https://www.cna.com.tw/news/aloc/202612160225.aspx" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
@@ -4657,6 +4798,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     
+    
     <a class="more" href="https://www.cna.com.tw/news/aloc/202612160225.aspx" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4687,6 +4829,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     <span class="hint">非官方資訊，出發前請再確認</span>
     <a class="klook-btn" href="https://www.klook.com/zh-TW/activity/247083-dragon-ball-rise-of-heroes-pingtung/?aid=115909" target="_blank" rel="sponsored noopener">🎟️ Klook 購票</a>
+    
     <a class="more" href="https://www.upmedia.mg/tw/lifestyle/culture/274357" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4717,6 +4860,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <div class="card-foot">
     
     
+    
     <a class="more" href="https://www.opentix.life/program/2112852375396478976" target="_blank" rel="noopener">看活動資訊 →</a>
   </div>
 </article>
@@ -4745,6 +4889,7 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
   <p class="desc">給1至4歲寶寶的音樂劇場，屏東聯合管樂團以音管、現場室內樂、身體表演與物件，呈現聲音如何慢慢變成音樂，取材聖桑《動物狂歡節》，幾乎沒有台詞。</p>
   <p class="card-note">家長是否須另購票請以售票頁說明為準。</p>
   <div class="card-foot">
+    
     
     
     <a class="more" href="https://www.opentix.life/program/2117856354799542273" target="_blank" rel="noopener">看活動資訊 →</a>
@@ -4881,14 +5026,28 @@ html.js body.tab-fav #bookahead, html.js body.tab-fav #events-pane { display: no
       card.classList.toggle("is-hidden", !ok);
       if (ok) shown += 1;
     });
+    // 影片活動放在最前面的 #video-first，但仍計入原本的縣市／地區數量
+    var vFirst = qs("#video-first");
+    function vCount(attr, val) {
+      if (!vFirst) return 0;
+      return qsa(".event-card:not(.is-hidden)", vFirst).filter(function (c) {
+        return c.getAttribute(attr) === val;
+      }).length;
+    }
+    if (vFirst) {
+      var vn = qsa(".event-card:not(.is-hidden)", vFirst).length;
+      vFirst.classList.toggle("is-empty", vn === 0);
+      var vb = qs(".n", vFirst);
+      if (vb) vb.textContent = vn + " 項";
+    }
     qsa(".county-block").forEach(function (block) {
-      var n = qsa(".event-card:not(.is-hidden)", block).length;
+      var n = qsa(".event-card:not(.is-hidden)", block).length + vCount("data-region", block.getAttribute("data-region"));
       block.classList.toggle("is-empty", n === 0);
       var badge = qs(".n", block);
       if (badge) badge.textContent = n + " 項";
     });
     qsa(".area-block").forEach(function (block) {
-      var n = qsa(".event-card:not(.is-hidden)", block).length;
+      var n = qsa(".event-card:not(.is-hidden)", block).length + vCount("data-area", block.getAttribute("data-area"));
       block.classList.toggle("is-empty", n === 0);
       var badge = qs(".area-title .n", block);
       if (badge) badge.textContent = n + " 項";
